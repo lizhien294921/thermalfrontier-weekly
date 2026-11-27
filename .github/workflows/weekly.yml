@@ -1,0 +1,64 @@
+# Weekly static mirror for the ThermalFrontier weekly edition.
+#
+# This file belongs in the standalone Pages repository (for example
+# thermalfrontier-weekly), not in the application repository. Copy it to
+# <pages-repo>/.github/workflows/weekly.yml, keep the application repository
+# private and set the secrets listed in docs/guides/deployment.md.
+#
+# The job does not collect sources and does not touch the production database.
+# It reads one evidence packet from the admin export endpoint, reuses the live
+# authoring prompt, validation and fact review, then commits the static pages.
+name: weekly-mirror
+
+on:
+  schedule:
+    - cron: '30 2 * * 1'   # Monday 10:30 Asia/Shanghai, after the 09:00 publish window
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'Issue Monday (YYYY-MM-DD); empty uses the current week'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-mirror
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.SOURCE_REPOSITORY }}   # owner/name of the application repository
+          token: ${{ secrets.SOURCE_TOKEN }}
+          path: app
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r app/requirements.txt
+      - name: Generate the issue
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          TRANSLATE_BASE_URL: ${{ secrets.TRANSLATE_BASE_URL }}
+          TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
+          TRANSLATE_MODEL: ${{ secrets.TRANSLATE_MODEL }}
+          TRANSLATE_API_STYLE: ${{ vars.TRANSLATE_API_STYLE }}
+          THERMALFRONTIER_BASE_URL: ${{ vars.THERMALFRONTIER_BASE_URL }}
+          DAY: ${{ inputs.day }}
+        run: |
+          if [ -n "$DAY" ]; then
+            python app/scripts/weekly/generate_static.py --out . --day "$DAY"
+          else
+            python app/scripts/weekly/generate_static.py --out .
+          fi
+      - name: Commit the mirror
+        run: |
+          git config user.name "thermalfrontier-weekly"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html issues.json weekly .nojekyll
+          git diff --cached --quiet || git commit -m "weekly: $(date -u +%F)"
+          git push
