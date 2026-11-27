@@ -1,0 +1,388 @@
+{
+ "schema_version": "thermalfrontier.weekly.v1",
+ "date": "2026-11-23",
+ "kind": "weekly",
+ "window_start": "2026-11-16T08:30:00+08:00",
+ "cutoff_at": "2026-11-23T08:30:00+08:00",
+ "headline": {
+  "zh": "ThermalFrontier周报：Rousset投资与边缘热成像软件",
+  "en": "ThermalFrontier Weekly: Rousset investment and edge thermal software"
+ },
+ "intro": {
+  "zh": "本期以STMicroelectronics的Rousset投资，以及面向热像仪、边缘检测和USB热成像的软件项目为主要内容。",
+  "en": "This issue focuses on STMicroelectronics' Rousset investment and on software projects for thermal cameras, edge detection and USB thermal imaging."
+ },
+ "takeaway": {
+  "zh": "本期可核实内容集中在制造投资计划和开源软件实现。",
+  "en": "The verifiable material in this issue centers on a manufacturing investment plan and open software implementations."
+ },
+ "closing": {
+  "zh": "本期证据中心是Rousset工厂的制造投资计划，以及多个在主机和边缘设备上处理热图像与传感器数据的软件项目。",
+  "en": "The evidence in this issue centers on a manufacturing investment plan at the Rousset site and on several software projects that process thermal images and sensor data on host and edge devices."
+ },
+ "stories": [
+  {
+   "id": "st-rousset-investment-2026",
+   "event_key": "st-rousset-investment-2026",
+   "section": "companies",
+   "dimensions": [
+    "supply_chain"
+   ],
+   "event_date": "2026-11-20",
+   "title": {
+    "zh": "STMicroelectronics投资逾1亿欧元扩建Rousset工厂",
+    "en": "STMicroelectronics invests over €100 million at Rousset"
+   },
+   "summary": {
+    "zh": "STMicroelectronics宣布在法国Rousset工厂投资逾1亿欧元，计划扩建1000平方米洁净室并推进自动化与生产流程优化。",
+    "en": "STMicroelectronics announced an investment of more than €100 million at its Rousset site in France, with a 1,000 m² clean-room expansion and work to increase automation and optimize production flows."
+   },
+   "analysis": {
+    "zh": "STMicroelectronics公告称，将在法国Bouches-du-Rhône的Rousset工厂投资逾1亿欧元。该计划于2025年启动，是公司工业布局重塑战略的一部分，并将持续至2027年。内容包括把洁净室扩建1000平方米，以及提高自动化水平和优化生产流程。公司称，这将提升工厂的生产能力，并服务汽车、工业、航天和消费电子市场。公司还表示，Rousset是其欧洲先进制造基地之一，计划结合人工智能、自动化和员工技能发展。公告将生产率、质量、供应连续性和成本控制列为关键因素。",
+    "en": "STMicroelectronics announced an investment of more than €100 million at its Rousset site in Bouches-du-Rhône, France. The program began in 2025 as part of an industrial footprint reshaping strategy and continues through 2027. It includes expanding the clean room by 1,000 m² and increasing automation and optimizing production flows. The company says the investment will increase production capabilities and serve automotive, industrial, space and consumer electronics markets. It describes Rousset as an advanced manufacturing site in Europe, combining AI, automation and employee skills development. The announcement lists productivity, quality, supply continuity and cost control as critical factors."
+   },
+   "source_ids": [
+    "news-fb8da043e6c77fc2b31c9d98"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "thermal-inspector-app-2026",
+   "event_key": "thermal-inspector-app-2026",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-11-19",
+   "title": {
+    "zh": "Thermal Inspector为ThermalMaster P3提供原生热像仪应用",
+    "en": "Thermal Inspector offers a native app for the ThermalMaster P3"
+   },
+   "summary": {
+    "zh": "一个面向macOS、iPhone和iPad的原生应用项目，为ThermalMaster P3 USB热像仪提供电路板检查功能。",
+    "en": "A native app project for macOS, iPhone and iPad provides circuit-board inspection functions for the ThermalMaster P3 USB thermal camera."
+   },
+   "analysis": {
+    "zh": "Thermal Inspector是一个面向macOS、iPhone和iPad的原生应用项目，用于ThermalMaster P3 USB热像仪，目标场景是电路板检查，如查找短路、过热部件和不良焊点。项目说明称，Mac端通过Apple的IOUSBHost框架直接与相机通信，iPhone/iPad端作为MFi配件工作，无需驱动、Python或libusb。功能包括25 fps实时图像、6种色板、点/框测温、ΔT差分图像、等温线、2–16帧平均降噪、温度历史与CSV导出，以及−20…150°C和100…600°C两档增益。项目还提供带标注PNG、温度矩阵CSV和结果JSON的快照。",
+    "en": "Thermal Inspector is a native app project for macOS, iPhone and iPad built for the ThermalMaster P3 USB thermal camera, aimed at circuit-board inspection such as finding shorts, overheating parts and bad joints. The project says the Mac version talks to the camera directly through Apple's IOUSBHost framework, while the iPhone/iPad version works as an MFi accessory without drivers, Python or libusb. Features include live image at 25 fps, 6 color palettes, spot and box measurements, a ΔT difference image, isotherm display, noise filtering by averaging 2–16 frames, temperature history with CSV export, and gain ranges of −20…150 °C and 100…600 °C. It also provides snapshots with annotated PNG, a full temperature matrix CSV and results JSON."
+   },
+   "source_ids": [
+    "news-9e696b8f32bd408ccb0b2345"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "edge-far-pedestrian-s3x-2026",
+   "event_key": "edge-far-pedestrian-s3x-2026",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-11-18",
+   "title": {
+    "zh": "边缘项目用S3x跟踪远距离小行人",
+    "en": "Edge project tracks far, small pedestrians with S3x"
+   },
+   "summary": {
+    "zh": "一个面向边缘设备的项目，用YOLOv8n+S3x检测远距离小行人。",
+    "en": "A project for edge devices uses YOLOv8n + S3x to detect far, small pedestrians."
+   },
+   "analysis": {
+    "zh": "NamsanMan/edge-far-pedestrian-mot项目面向边缘设备上的远距离小行人跟踪。项目将帧下采样到416×320（DSEC，来自640×480）或416×256（16:9视频，如BDD100K，来自1280×720）后检测。其S3x修改检测器内部四个步幅，使最细预测点水平间隔为4像素、垂直仍为8像素，FLOPs约增加11%；主模型YOLOv8n+S3x为2.9M参数。项目称在DSEC上其行人HOTA与更大的YOLOv8s相差0.4分以内且差异不显著；YOLOv8s参数为其3.8倍，在Jetson Orin Nano上每帧耗时46%更长（4.79对3.27毫秒）。项目在四个数据集上评估，并使用ByteTrack和OC-SORT两个未修改跟踪器。",
+    "en": "The NamsanMan/edge-far-pedestrian-mot project tracks far, small pedestrians on edge devices. Frames are downscaled to 416×320 (DSEC, from 640×480) or 416×256 (16:9 video such as BDD100K, from 1280×720). Its S3x change modifies four strides so the finest prediction points sit every 4 px horizontally, still every 8 px vertically, for about +11% FLOPs; YOLOv8n + S3x has 2.9 M parameters. The project reports that on DSEC its pedestrian HOTA is within 0.4 points of the larger YOLOv8s and the difference is not significant; YOLOv8s has 3.8 times the parameters and takes 46% longer per frame on a Jetson Orin Nano (4.79 vs 3.27 ms). It is evaluated on four datasets with two unmodified trackers, ByteTrack and OC-SORT."
+   },
+   "source_ids": [
+    "news-04a06af84b896fa76548e4c8"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "esp32s3-mlx90642-uvc-2026",
+   "event_key": "esp32s3-mlx90642-uvc-2026",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-11-18",
+   "title": {
+    "zh": "ESP32-S3热成像UVC相机项目使用MLX90642",
+    "en": "ESP32-S3 thermal UVC camera project uses MLX90642"
+   },
+   "summary": {
+    "zh": "一个基于ESP-IDF的项目，用ESP32-S3和MLX90642采集并传输32×24热图像。",
+    "en": "An ESP-IDF-based project uses the ESP32-S3 and MLX90642 to capture and stream 32×24 thermal images."
+   },
+   "analysis": {
+    "zh": "chieftain0/esp32s3-mlx90642-uvc-thermal是一个基于ESP-IDF的ESP32-S3热成像UVC相机项目。项目使用MLX90642红外传感器采集32×24热图像，对图像进行处理并转换为灰度，再编码为JPEG，通过USB将帧流式传输到主机电脑。项目页面展示8位灰度图像和伪彩色图像两种输出，并注明MLX90642驱动来自Melexis。该仓库将其描述为作者在ESP-IDF中的首个项目，目标是把热像仪作为USB视频类设备使用。项目标题以ESP32-S3为主控，并以UVC作为输出方式。",
+    "en": "chieftain0/esp32s3-mlx90642-uvc-thermal is an ESP-IDF-based ESP32-S3 thermal UVC camera project. It uses the MLX90642 infrared sensor to capture 32×24 thermal images, processes and converts them to grayscale, encodes them as JPEG, and streams frames to a host computer over USB. The project page shows 8-bit grayscale and false-color outputs and credits the MLX90642 driver to Melexis. The repository describes the work as the author's first ESP-IDF project and aims to use the thermal camera as a USB video class device. The title identifies ESP32-S3 as the controller and UVC as the output path."
+   },
+   "source_ids": [
+    "news-3f486feaba87022b1ecb51e3"
+   ],
+   "highlight": false
+  }
+ ],
+ "products": [],
+ "sources": [
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-raytron-news",
+   "published_at": null,
+   "title": {
+    "zh": "睿创微纳 · 官方新闻",
+    "en": "weekly-raytron-news"
+   },
+   "url": "https://www.raytrontek.com/ext/ajax_news.jsp?flag=newsList&nowPage=1&channelId=426"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-dali-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-dali-news",
+    "zh": "大立科技 · 公司新闻"
+   },
+   "url": "https://www.dali-tech.com/about/news/5"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-drs-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-drs-news",
+    "zh": "Leonardo DRS · SEC 公告"
+   },
+   "url": "https://data.sec.gov/submissions/CIK0001833756.json"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-scd-news",
+   "published_at": null,
+   "title": {
+    "zh": "SCD · 官方新闻",
+    "en": "weekly-scd-news"
+   },
+   "url": "https://www.scd-infrared.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-lynred-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-lynred-news",
+    "zh": "Lynred · 新闻"
+   },
+   "url": "https://www.lynred.com/news"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-st-news",
+   "published_at": null,
+   "title": {
+    "zh": "STMicroelectronics · 新闻中心",
+    "en": "weekly-st-news"
+   },
+   "url": "https://newsroom.st.com/"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-ams-osram-news",
+   "published_at": null,
+   "title": {
+    "zh": "ams OSRAM · 新闻稿",
+    "en": "weekly-ams-osram-news"
+   },
+   "url": "https://ams-osram.com/news/press-releases"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-ti-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-ti-news",
+    "zh": "Texas Instruments · 新闻中心"
+   },
+   "url": "https://www.ti.com/about-ti/newsroom.html"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-emberion-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-emberion-news",
+    "zh": "Emberion · 官方新闻"
+   },
+   "url": "https://www.emberion.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-attollo-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-attollo-news",
+    "zh": "Attollo · 公司新闻"
+   },
+   "url": "https://attolloengineering.com/category/company-news/feed/"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-research",
+   "published_at": null,
+   "title": {
+    "zh": "arXiv · 红外与读出电路相关研究",
+    "en": "weekly-research"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-map-research",
+   "published_at": null,
+   "title": {
+    "zh": "技术地图 · 近30日研究与修订",
+    "en": "weekly-map-research"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-github-fusion",
+   "published_at": null,
+   "title": {
+    "en": "weekly-github-fusion",
+    "zh": "GitHub · 图像融合项目"
+   },
+   "url": "https://github.com/topics/image-fusion"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-github-thermal",
+   "published_at": null,
+   "title": {
+    "en": "weekly-github-thermal",
+    "zh": "GitHub · 热成像项目"
+   },
+   "url": "https://github.com/topics/thermal-imaging"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:05Z",
+   "id": "scan-weekly-github-superres",
+   "published_at": null,
+   "title": {
+    "en": "weekly-github-superres",
+    "zh": "GitHub · 超分项目"
+   },
+   "url": "https://github.com/topics/super-resolution"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:06Z",
+   "id": "news-129644fce574bfad55331319",
+   "published_at": "2026-11-20T15:46:37Z",
+   "title": {
+    "en": "gautham-surendran/thermal-image-dsp-analysis",
+    "zh": "gautham-surendran/thermal-image-dsp-analysis"
+   },
+   "url": "https://github.com/gautham-surendran/thermal-image-dsp-analysis"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:06Z",
+   "id": "news-fb8da043e6c77fc2b31c9d98",
+   "published_at": "2026-11-20T06:30:03Z",
+   "title": {
+    "zh": "STMicroelectronics投资逾1亿欧元加强Rousset工厂产能",
+    "en": "STMicroelectronics invests more than 100 million euros to strengthen the production capacities of its Rousset site"
+   },
+   "url": "https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-invests-more-than-100-million-euros-to-strengthen-the-production-capacities-of-its-rousset-site-c3426.html"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:06Z",
+   "id": "news-9e696b8f32bd408ccb0b2345",
+   "published_at": "2026-11-19T14:53:36Z",
+   "title": {
+    "zh": "trytuna/Thermal-Inspector",
+    "en": "trytuna/Thermal-Inspector"
+   },
+   "url": "https://github.com/trytuna/Thermal-Inspector"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:06Z",
+   "id": "news-9351d87e00eac210a6dbdbf5",
+   "published_at": "2026-11-19T11:59:13Z",
+   "title": {
+    "en": "ishandutta2007/Awesome-Video-Upscaling-Noise-Reduction",
+    "zh": "ishandutta2007/Awesome-Video-Upscaling-Noise-Reduction"
+   },
+   "url": "https://github.com/ishandutta2007/Awesome-Video-Upscaling-Noise-Reduction"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:06Z",
+   "id": "news-3f486feaba87022b1ecb51e3",
+   "published_at": "2026-11-18T17:04:46Z",
+   "title": {
+    "zh": "chieftain0/esp32s3-mlx90642-uvc-thermal",
+    "en": "chieftain0/esp32s3-mlx90642-uvc-thermal"
+   },
+   "url": "https://github.com/chieftain0/esp32s3-mlx90642-uvc-thermal"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:06Z",
+   "id": "news-04a06af84b896fa76548e4c8",
+   "published_at": "2026-11-18T06:10:52Z",
+   "title": {
+    "zh": "NamsanMan/edge-far-pedestrian-mot",
+    "en": "NamsanMan/edge-far-pedestrian-mot"
+   },
+   "url": "https://github.com/NamsanMan/edge-far-pedestrian-mot"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:06Z",
+   "id": "news-e8254bc25f3148ba0e354789",
+   "published_at": "2026-11-18T04:46:19Z",
+   "title": {
+    "en": "stoatworks-labs/bolometer",
+    "zh": "stoatworks-labs/bolometer"
+   },
+   "url": "https://github.com/stoatworks-labs/bolometer"
+  },
+  {
+   "checked_at": "2026-11-27T10:37:06Z",
+   "id": "news-156616264772205e161c9038",
+   "published_at": "2026-11-16T01:35:02Z",
+   "title": {
+    "en": "HamzaAliKhan97/diurnal-canopy-temperature-wheat",
+    "zh": "HamzaAliKhan97/diurnal-canopy-temperature-wheat"
+   },
+   "url": "https://github.com/HamzaAliKhan97/diurnal-canopy-temperature-wheat"
+  }
+ ],
+ "section_notes": {
+  "devices": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "analog": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "digital": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "algorithms": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "software": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "companies": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "policy": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  }
+ }
+}

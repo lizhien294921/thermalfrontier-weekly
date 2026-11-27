@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ThermalFrontier 热像前沿周报</title><style>
+:root{--ink:#253E32;--green:#315E49;--muted:#647568;--paper:#FAF8F2;--soft:#EDF1E7;--line:#CED8CA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Iowan Old Style","Songti SC","Noto Serif SC",Georgia,serif;line-height:1.75}
+a{color:var(--green)}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;max-width:860px;margin:0 auto;padding:22px 24px 0}
+header .brand{font-weight:700;letter-spacing:.12em;text-decoration:none;color:var(--ink)}
+header nav{display:flex;gap:14px;align-items:center;font-size:13px}
+header nav a{text-decoration:none;border-bottom:1px solid var(--line)}
+button.lang{cursor:pointer;background:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font:inherit;font-size:12px;color:var(--green)}
+main{max-width:860px;margin:0 auto;padding:18px 24px 72px}
+.kicker{font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;font-size:11px;letter-spacing:.18em;color:var(--green);text-transform:uppercase;margin:22px 0 6px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.22;margin:6px 0 10px;font-weight:700}
+h2{font-size:22px;margin:0 0 4px}
+h3{font-size:17px;margin:18px 0 4px}
+.meta,.note{font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;font-size:12px;color:var(--muted)}
+.lead{font-size:18px;margin:14px 0}
+.takeaway{background:var(--soft);border-left:3px solid var(--green);padding:12px 16px;margin:18px 0;font-size:15px}
+.highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 34px}
+.highlights .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.highlights .card b{display:block;font-size:15px;margin-top:4px}
+section.sec{border-top:1px solid var(--line);padding-top:14px;margin-top:30px}
+section.sec .num{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.16em;color:var(--muted)}
+article{border-top:1px dashed var(--line);padding-top:16px;margin-top:22px}
+article .date{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.1em;color:var(--muted)}
+article p{margin:8px 0}
+.analysis{color:#3d5147;font-size:15px}
+.metric{margin:12px 0;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.metric strong{display:block;font-size:26px;color:var(--green)}
+.metric span{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted);display:block}
+.refs{margin-top:8px;font-size:12px;font-family:ui-sans-serif,system-ui,sans-serif}
+.refs a{margin-right:12px;word-break:break-all}
+table.products{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+table.products th,table.products td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+table.products th{background:var(--soft);font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.08em}
+ul.issues{list-style:none;padding:0}
+ul.issues li{border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:16px;align-items:baseline}
+ul.issues time{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted);min-width:96px}
+ul.issues a{text-decoration:none;font-size:16px}
+footer{max-width:860px;margin:0 auto;padding:24px;border-top:1px solid var(--line);font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--muted)}
+body.en .zh{display:none}
+body.zh .en{display:none}
+@media print{header nav,button.lang{display:none}body{background:#fff}}
+</style></head><body class="zh"><header><a class="brand" href="index.html">THERMALFRONTIER</a><nav><a href="https://thermalfrontier.com"><span class="zh">完整站点</span><span class="en">Full site</span></a><button class="lang" id="lang" type="button">EN</button></nav></header><main><p class="kicker"><span class="zh">热像前沿周报 · 静态镜像</span><span class="en">ThermalFrontier Weekly · Static mirror</span></p><h1><span class="zh">每周红外技术要闻，保留来源依据。</span><span class="en">Weekly infrared technology news with sources kept.</span></h1><p class="lead"><span class="zh">这里只发布与主站相同的已审核周报；PDF、历史快照与管理端请在完整站点查看。</span><span class="en">This mirror publishes the same reviewed editions as the main site; PDFs, snapshots and the workspace stay on the full site.</span></p><ul class="issues"><li><time>2026-11-23</time><a href="weekly/2026-11-23.html"><span class="zh">ThermalFrontier周报：Rousset投资与边缘热成像软件</span><span class="en">ThermalFrontier Weekly: Rousset investment and edge thermal software</span></a></li></ul></main><footer><span class="zh">静态镜像</span><span class="en">Static mirror</span> · <a href="https://thermalfrontier.com">https://thermalfrontier.com</a></footer><script>
+(function(){
+  var key='tf-lang';
+  var body=document.body;
+  var button=document.getElementById('lang');
+  function apply(lang){
+    body.classList.remove('zh','en');
+    body.classList.add(lang);
+    document.documentElement.lang=(lang==='en'?'en':'zh-CN');
+    if(button)button.textContent=(lang==='en'?'中文':'EN');
+    try{localStorage.setItem(key,lang)}catch(e){}
+  }
+  var saved='zh';
+  try{saved=localStorage.getItem(key)||'zh'}catch(e){}
+  apply(saved);
+  if(button)button.addEventListener('click',function(){apply(body.classList.contains('en')?'zh':'en')});
+})();
+</script></body></html>
