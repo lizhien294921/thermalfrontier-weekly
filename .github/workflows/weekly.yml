@@ -47,6 +47,8 @@ jobs:
           TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
           TRANSLATE_MODEL: ${{ secrets.TRANSLATE_MODEL }}
           TRANSLATE_API_STYLE: ${{ vars.TRANSLATE_API_STYLE }}
+          TRANSLATE_REASONING_EFFORT: ${{ vars.TRANSLATE_REASONING_EFFORT }}
+          TRANSLATE_TIMEOUT: ${{ vars.TRANSLATE_TIMEOUT }}
           THERMALFRONTIER_BASE_URL: ${{ vars.THERMALFRONTIER_BASE_URL }}
           DAY: ${{ inputs.day }}
         run: |
