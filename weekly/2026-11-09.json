@@ -1,0 +1,450 @@
+{
+ "schema_version": "thermalfrontier.weekly.v1",
+ "date": "2026-11-09",
+ "kind": "weekly",
+ "window_start": "2026-11-02T08:30:00+08:00",
+ "cutoff_at": "2026-11-09T08:30:00+08:00",
+ "headline": {
+  "zh": "红外算法与工具链：本周已核实进展",
+  "en": "Infrared algorithms and tooling: verified weekly progress"
+ },
+ "intro": {
+  "zh": "本期以四项已核实材料为中心：两项软件实现报告、一项双 LWIR 跟踪代码发布和一项自回归窗口变换摘要。",
+  "en": "This issue centers on four verified materials: two software implementation reports, a dual-LWIR tracking code release, and an abstract on autoregressive-window transforms."
+ },
+ "takeaway": {
+  "zh": "本期的证据集中在技术实现，数字均附带材料所述数据集与硬件条件。",
+  "en": "The evidence this week is implementation-focused, and every reported number remains tied to its stated dataset and hardware conditions."
+ },
+ "closing": {
+  "zh": "本期证据集中在可复现的软件报告和一项基于对称性的变换分析上。",
+  "en": "This issue's evidence centers on reproducible software reports and a symmetry-based transform analysis."
+ },
+ "stories": [
+  {
+   "id": "aries2-npu-superresolution",
+   "event_key": "aries2-npu-superresolution",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-11-08",
+   "title": {
+    "zh": "ARIES 2 NPU 上的 INT8 超分部署",
+    "en": "INT8 super-resolution deployment on the ARIES 2 NPU"
+   },
+   "summary": {
+    "zh": "一个公开仓库报告 FastUNet 从 MPRNet 教师模型蒸馏，经 ONNX 和 INT8 编译后在 Mobilint ARIES 2 NPU 上运行。",
+    "en": "A public repository reports a FastUNet distilled from an MPRNet teacher, compiled from ONNX to INT8 and run on a Mobilint ARIES 2 NPU."
+   },
+   "analysis": {
+    "zh": "该仓库报告两条超分实验线：FARU-Net 为 41.9M 参数的 U-Net，验证集 PSNR 为 22.95 dB；部署线使用 0.66M 参数的 FastUNet，从 MPRNet 教师模型蒸馏。FastUNet 导出为 ONNX opset 13，经 Mobilint 的 qubee 编译器量化为 INT8，并在 maccel 运行时上运行。仓库记录该模型在 ARIES 2 NPU 上测试 PSNR 24.66 dB、每幅图像 7.65 ms；INT8 量化在验证集上损失 0.08 dB、在测试集上损失 0.06 dB。输入输出均为 256x256 RGB，评分使用 Y 通道 PSNR 并裁掉 4 像素边界，延迟在 NPU 上测量。NPU 运行在实验室 Windows 主机完成，日志未包含在仓库中。",
+    "en": "The repository reports two super-resolution tracks: FARU-Net, a 41.9M-parameter U-Net, reached 22.95 dB validation PSNR; the deployment track used FastUNet, a 0.66M-parameter student distilled from an MPRNet teacher. FastUNet was exported to ONNX opset 13, quantised to INT8 with Mobilint's qubee compiler and run with maccel. The repository records 24.66 dB test PSNR at 7.65 ms per image on the ARIES 2 NPU; INT8 quantisation cost 0.08 dB on validation and 0.06 dB on test. Input and output are 256x256 RGB, scoring uses Y-channel PSNR with a 4-pixel border shave, and latency is measured on the NPU. The NPU run used the lab's Windows host; its log is not in the repository."
+   },
+   "source_ids": [
+    "news-2770bebd3b1fa1f3e6a543e9"
+   ],
+   "highlight": true,
+   "metric": {
+    "value": "24.66 dB",
+    "label": {
+     "zh": "FastUNet INT8 测试 PSNR",
+     "en": "FastUNet INT8 test PSNR"
+    },
+    "note": {
+     "zh": "ARIES 2 NPU；110 个测试对；每幅 7.65 ms",
+     "en": "ARIES 2 NPU; 110 test pairs; 7.65 ms per image"
+    }
+   }
+  },
+  {
+   "id": "flir-agc-benchmark",
+   "event_key": "flir-agc-benchmark",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-11-08",
+   "title": {
+    "zh": "FLIR AGC 基准复现",
+    "en": "Reproducible FLIR AGC benchmark"
+   },
+   "summary": {
+    "zh": "该仓库比较 18 个固定热成像 AGC 设置与成对的 FLIR ADAS v2 厂商 JPEG，并给出 Python、C++/OpenCV 和 CUDA 的耗时。",
+    "en": "The repository compares 18 fixed thermal AGC settings with paired FLIR ADAS v2 vendor JPEGs and reports timings for Python, C++/OpenCV and CUDA."
+   },
+   "analysis": {
+    "zh": "该仓库将 18 个固定热成像 AGC 设置与成对的 FLIR ADAS v2 厂商 JPEG 比较，所有方法使用相同设置和 640×512 原始输入。验证选择 plateau_p1000，其留出测试 SSIM 为 0.8626、逐图平均 PSNR 为 22.03 dB、0–255 尺度 MAE 为 18.45。Plateau HE 平均耗时为 Python 1.4968 ms/图、C++ 参考顺序单 OpenCV 线程 0.1994 ms/图、八线程 0.1859 ms/图。CUDA 报告 GPU 常驻单次回放 0.0634 ms/图、排队常驻回放摊销 0.0341 ms/图、完整主机往返 0.2081 ms/图。报告指出八 OpenCV 线程不并行自定义全局循环，CUDA 在后续独立会话测量，GPU 计算不含传输。",
+    "en": "The repository compares 18 fixed thermal AGC settings with paired FLIR ADAS v2 vendor JPEGs; all methods use identical settings and native 640x512 inputs. Validation selects plateau_p1000, whose held-out test SSIM is 0.8626, mean per-image PSNR is 22.03 dB and MAE is 18.45 on the 0-255 scale. Plateau HE mean timings are 1.4968 ms/image in Python, 0.1994 ms/image in C++ reference order with one OpenCV thread and 0.1859 ms/image with eight threads. CUDA reports 0.0634 ms/image for a GPU-resident single replay, 0.0341 ms/image amortized for queued resident replays and 0.2081 ms/image for a complete host round trip. The report notes that eight OpenCV threads do not parallelize the custom global loops, CUDA was measured in a later separate session, and GPU compute excludes transfers."
+   },
+   "source_ids": [
+    "news-c7aff5b92cf78bf27eaf9105"
+   ],
+   "highlight": true,
+   "metric": {
+    "value": "0.8626",
+    "label": {
+     "zh": "plateau_p1000 留出测试 SSIM",
+     "en": "plateau_p1000 held-out test SSIM"
+    },
+    "note": {
+     "zh": "FLIR ADAS v2 成对厂商 JPEG；640×512 原始输入",
+     "en": "FLIR ADAS v2 paired vendor JPEGs; native 640x512 inputs"
+    }
+   }
+  },
+  {
+   "id": "kl-autoregressive-window-transform",
+   "event_key": "kl-autoregressive-window-transform",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-11-08",
+   "title": {
+    "zh": "自回归窗口的 KL 变换与匹配对称群",
+    "en": "KL transforms of autoregressive windows with matched symmetry groups"
+   },
+   "summary": {
+    "zh": "摘要以极点描述任意阶平稳自回归窗口的 Karhunen-Loève 变换，并给出与 type-II DCT 的秩 2p 差异及编码增益损失界。",
+    "en": "The abstract describes the Karhunen-Loeve transform of a stationary autoregressive window through its poles and gives a rank-2p difference from the type-II DCT plus coding-gain loss bounds."
+   },
+   "analysis": {
+    "zh": "摘要讨论任意阶 p 的平稳自回归窗口的 Karhunen-Loève 变换，并用极点描述该变换，扩展 Algebraic Diversity 框架。对简单根，每个基向量是最多 p 个正弦项之和，频率为谱等于特征值处，另加从两端衰减的模态。窗口协方差与 type-II DCT 对角化类相差一个秩 2p 的闭式矩阵，条件是无零极点；特征值在余弦网格上交错谱采样，余弦变换的编码增益损失是该矩阵的精确函数并具有可计算界。对图像编码的 8×8 Markov 块、极点 0.95，该损失低于 1.2%。摘要称有理谱下秩至多 2 max(p,q)，移动平均窗口在 Hankel 角处偏离，ARIMA 窗口以低秩偏离 type-VII 正弦类。仅摘要覆盖，全文未存档。",
+    "en": "The abstract describes the Karhunen-Loeve transform of a stationary autoregressive window of any order p through its poles, extending the Algebraic Diversity framework. For simple roots each basis vector is a sum of at most p sinusoids at frequencies where the spectrum equals the eigenvalue, plus modes decaying from the ends. The window covariance differs from the type-II discrete cosine transform class by a closed-form rank-2p matrix exactly when no pole is zero; eigenvalues interlace spectrum samples on the cosine grid, and the cosine transform's coding-gain loss is an exact function with computable bounds. For the 8x8 Markov block at pole 0.95 the loss is below 1.2 percent. The abstract states rank at most 2 max(p,q) for rational spectra; moving-average windows depart in Hankel corners, and ARIMA windows depart by low rank from the type-VII sine class. abstract coverage; full text not on file."
+   },
+   "source_ids": [
+    "news-71f4484c5ba49f12744ba88c"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "multi-uav-lwir-tracking-v31",
+   "event_key": "multi-uav-lwir-tracking-v31",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-11-08",
+   "title": {
+    "zh": "双 LWIR 无人机跟踪代码发布 v3.1",
+    "en": "Dual-LWIR UAV tracking code releases v3.1"
+   },
+   "summary": {
+    "zh": "该公开仓库提供面向 YOLO26n 检测的在线因果双 LWIR 流水线，v3.1 使延迟验证感知滤波模式并记录配置。",
+    "en": "The public repository provides an online-causal dual-LWIR pipeline for YOLO26n detection; v3.1 makes latency validation filter-mode aware and records the configuration."
+   },
+   "analysis": {
+    "zh": "该公开仓库是 CEG5003 项目的最小实现，提供面向 YOLO26n 检测的在线因果双 LWIR 流水线，以及独立的 BoT-SORT 跟踪、精度优先的 Display-ID 继承、时间戳感知的立体同步、同类匈牙利分配、校正和前向深度估计。v3.1 使延迟验证感知滤波模式，并在 schema-v2 JSON 输出中记录启用的滤波配置；它保留 v3.0 的视差域 EMA、因果三样本受控重捕获和 filtered_depth_m 输出名。仓库说明公开版本小于研究工作区，不包含原始 RGB-D-T 记录、Roboflow 导出、训练权重或实验运行。",
+    "en": "The public repository is the minimal implementation accompanying the CEG5003 project. It provides an online-causal dual-LWIR pipeline for YOLO26n detection, independent BoT-SORT tracking, precision-first Display-ID inheritance, timestamp-aware stereo synchronization, same-class Hungarian assignment, rectification and forward-depth estimation. Release v3.1 makes latency validation filter-mode aware and records the active filter configuration in schema-v2 JSON output. It retains the v3.0 disparity-domain EMA with causal three-sample controlled reacquisition and the filtered_depth_m output name. The repository states that the public version is smaller than the research workspace and omits the original RGB-D-T recordings, Roboflow exports, trained weights and experiment runs."
+   },
+   "source_ids": [
+    "news-b0f035243e11251703af85e1"
+   ],
+   "highlight": false
+  }
+ ],
+ "products": [],
+ "sources": [
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-raytron-news",
+   "published_at": null,
+   "title": {
+    "zh": "睿创微纳 · 官方新闻",
+    "en": "weekly-raytron-news"
+   },
+   "url": "https://www.raytrontek.com/ext/ajax_news.jsp?flag=newsList&nowPage=1&channelId=426"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-dali-news",
+   "published_at": null,
+   "title": {
+    "zh": "大立科技 · 公司新闻",
+    "en": "weekly-dali-news"
+   },
+   "url": "https://www.dali-tech.com/about/news/5"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-drs-news",
+   "published_at": null,
+   "title": {
+    "zh": "Leonardo DRS · SEC 公告",
+    "en": "weekly-drs-news"
+   },
+   "url": "https://data.sec.gov/submissions/CIK0001833756.json"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-scd-news",
+   "published_at": null,
+   "title": {
+    "zh": "SCD · 官方新闻",
+    "en": "weekly-scd-news"
+   },
+   "url": "https://www.scd-infrared.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-lynred-news",
+   "published_at": null,
+   "title": {
+    "zh": "Lynred · 新闻",
+    "en": "weekly-lynred-news"
+   },
+   "url": "https://www.lynred.com/news"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-st-news",
+   "published_at": null,
+   "title": {
+    "zh": "STMicroelectronics · 新闻中心",
+    "en": "weekly-st-news"
+   },
+   "url": "https://newsroom.st.com/"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-ams-osram-news",
+   "published_at": null,
+   "title": {
+    "zh": "ams OSRAM · 新闻稿",
+    "en": "weekly-ams-osram-news"
+   },
+   "url": "https://ams-osram.com/news/press-releases"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-ti-news",
+   "published_at": null,
+   "title": {
+    "zh": "Texas Instruments · 新闻中心",
+    "en": "weekly-ti-news"
+   },
+   "url": "https://www.ti.com/about-ti/newsroom.html"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-emberion-news",
+   "published_at": null,
+   "title": {
+    "zh": "Emberion · 官方新闻",
+    "en": "weekly-emberion-news"
+   },
+   "url": "https://www.emberion.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-attollo-news",
+   "published_at": null,
+   "title": {
+    "zh": "Attollo · 公司新闻",
+    "en": "weekly-attollo-news"
+   },
+   "url": "https://attolloengineering.com/category/company-news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-research",
+   "published_at": null,
+   "title": {
+    "zh": "arXiv · 红外与读出电路相关研究",
+    "en": "weekly-research"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-map-research",
+   "published_at": null,
+   "title": {
+    "zh": "技术地图 · 近30日研究与修订",
+    "en": "weekly-map-research"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-github-fusion",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 图像融合项目",
+    "en": "weekly-github-fusion"
+   },
+   "url": "https://github.com/topics/image-fusion"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-github-thermal",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 热成像项目",
+    "en": "weekly-github-thermal"
+   },
+   "url": "https://github.com/topics/thermal-imaging"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:34Z",
+   "id": "scan-weekly-github-superres",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 超分项目",
+    "en": "weekly-github-superres"
+   },
+   "url": "https://github.com/topics/super-resolution"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-2770bebd3b1fa1f3e6a543e9",
+   "published_at": "2026-11-08T22:34:38Z",
+   "title": {
+    "zh": "shra012/aries2-npu-super-resolution",
+    "en": "shra012/aries2-npu-super-resolution"
+   },
+   "url": "https://github.com/shra012/aries2-npu-super-resolution"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-c7aff5b92cf78bf27eaf9105",
+   "published_at": "2026-11-08T21:41:20Z",
+   "title": {
+    "zh": "HrachA/flir-agc-benchmark",
+    "en": "HrachA/flir-agc-benchmark"
+   },
+   "url": "https://github.com/HrachA/flir-agc-benchmark"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-71f4484c5ba49f12744ba88c",
+   "published_at": "2026-11-08T21:11:50Z",
+   "title": {
+    "zh": "Karhunen-Loève Transforms of Autoregressive Windows Based on Matched Symmetry Groups",
+    "en": "Karhunen-Loève Transforms of Autoregressive Windows Based on Matched Symmetry Groups"
+   },
+   "url": "https://arxiv.org/abs/2611.11624v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-b0f035243e11251703af85e1",
+   "published_at": "2026-11-08T20:23:25Z",
+   "title": {
+    "zh": "shashasiii/robust-multi-uav-tracking-in-darkness-and-fog-using-lwir-vision",
+    "en": "shashasiii/robust-multi-uav-tracking-in-darkness-and-fog-using-lwir-vision"
+   },
+   "url": "https://github.com/shashasiii/robust-multi-uav-tracking-in-darkness-and-fog-using-lwir-vision"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-be9e3cf4ade3ed8c9af090f2",
+   "published_at": "2026-11-08T17:28:20Z",
+   "title": {
+    "en": "Real-time Electron Tagging by Cyclotron Radiation Emission Spectroscopy in the PTOLEMY experiment",
+    "zh": "Real-time Electron Tagging by Cyclotron Radiation Emission Spectroscopy in the PTOLEMY experiment"
+   },
+   "url": "https://arxiv.org/abs/2611.17369v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-04992b398f0f7a2d0f0afb50",
+   "published_at": "2026-11-07T21:23:54Z",
+   "title": {
+    "en": "cyper73/blade-runner-esper",
+    "zh": "cyper73/blade-runner-esper"
+   },
+   "url": "https://github.com/cyper73/blade-runner-esper"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-6eda50abce605c825a480128",
+   "published_at": "2026-11-07T12:55:54Z",
+   "title": {
+    "en": "tiadiff/Creality-Print-VisionAI",
+    "zh": "tiadiff/Creality-Print-VisionAI"
+   },
+   "url": "https://github.com/tiadiff/Creality-Print-VisionAI"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-1ffc3962673422fcbed329b5",
+   "published_at": "2026-11-07T09:59:47Z",
+   "title": {
+    "en": "abhiiabhi449-eng/Image-Dehazing",
+    "zh": "abhiiabhi449-eng/Image-Dehazing"
+   },
+   "url": "https://github.com/abhiiabhi449-eng/Image-Dehazing"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-7908d41a833e449e4c9bb390",
+   "published_at": "2026-11-07T00:01:25Z",
+   "title": {
+    "en": "neuroandriyanov/TemperatureController-CH1",
+    "zh": "neuroandriyanov/TemperatureController-CH1"
+   },
+   "url": "https://github.com/neuroandriyanov/TemperatureController-CH1"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-b9ccb0c86387a7ff06184e1c",
+   "published_at": "2026-11-06T18:29:09Z",
+   "title": {
+    "en": "AdaptivePnP: Fast Auto-Tuned Plug-and-Play for Deconvolution",
+    "zh": "AdaptivePnP: Fast Auto-Tuned Plug-and-Play for Deconvolution"
+   },
+   "url": "https://arxiv.org/abs/2611.09845v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-01b8b459e083aba98892b390",
+   "published_at": "2026-11-06T17:21:53Z",
+   "title": {
+    "en": "Tomographic Sparse View Selection using the View Covariance Loss",
+    "zh": "Tomographic Sparse View Selection using the View Covariance Loss"
+   },
+   "url": "https://arxiv.org/abs/2611.09754v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:41:36Z",
+   "id": "news-5b87938a40ba9442fa2422ae",
+   "published_at": "2026-11-06T16:56:06Z",
+   "title": {
+    "en": "Beyond Segmentation: Enriching ImageCAS with Coronary Ostia Landmarks, Rooted Centerline Graphs, and Open-Weight Localization Models",
+    "zh": "Beyond Segmentation: Enriching ImageCAS with Coronary Ostia Landmarks, Rooted Centerline Graphs, and Open-Weight Localization Models"
+   },
+   "url": "https://arxiv.org/abs/2611.09714v1"
+  }
+ ],
+ "section_notes": {
+  "devices": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "analog": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "digital": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "algorithms": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects only the verified items above."
+  },
+  "software": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects only the verified items above."
+  },
+  "companies": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "policy": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  }
+ }
+}

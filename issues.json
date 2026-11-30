@@ -14,6 +14,13 @@
   "url": "weekly/2026-11-16.html"
  },
  {
+  "date": "2026-11-09",
+  "title_zh": "红外算法与工具链：本周已核实进展",
+  "title_en": "Infrared algorithms and tooling: verified weekly progress",
+  "stories": 4,
+  "url": "weekly/2026-11-09.html"
+ },
+ {
   "date": "2026-11-02",
   "title_zh": "ThermalFrontier 周报：算法与热成像软件工具",
   "title_en": "ThermalFrontier weekly: algorithms and thermal software tools",
