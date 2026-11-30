@@ -1,0 +1,385 @@
+{
+ "schema_version": "thermalfrontier.weekly.v1",
+ "date": "2026-11-30",
+ "kind": "weekly",
+ "window_start": "2026-11-23T08:30:00+08:00",
+ "cutoff_at": "2026-11-30T08:30:00+08:00",
+ "headline": {
+  "zh": "ThermalFrontier 周报：开源热像工具与 VL53LB 发布",
+  "en": "ThermalFrontier Weekly: Open thermal tools and VL53LB"
+ },
+ "intro": {
+  "zh": "本期收录开源热像软件、图像融合指标库以及 STMicroelectronics 的 VL53LB 直接 ToF 传感器发布信息。",
+  "en": "This issue covers open thermal-imaging software, an image-fusion metrics library and STMicroelectronics' VL53LB direct ToF sensor announcement."
+ },
+ "takeaway": {
+  "zh": "本期证据集中在可复用的热分析软件工具与一项直接 ToF 传感器发布。",
+  "en": "The evidence centers on reusable thermal-analysis software tools and one direct ToF sensor announcement."
+ },
+ "closing": {
+  "zh": "本期证据围绕开源热像工具和直接 ToF 传感器发布展开。",
+  "en": "This issue's evidence centers on open thermal-imaging tools and a direct ToF sensor announcement."
+ },
+ "stories": [
+  {
+   "id": "thermal-dri-calculator",
+   "event_key": "thermal-dri-calculator",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-11-29",
+   "title": {
+    "zh": "热像仪 DRI 计算器采用 Johnson 判据",
+    "en": "Thermal camera DRI calculator applies Johnson criteria"
+   },
+   "summary": {
+    "zh": "一款免费单文件网页工具按像素间距、焦距和目标关键尺寸计算热像仪的探测、识别与辨认距离。",
+    "en": "A free single-file web tool computes thermal-camera detection, recognition and identification range from pixel pitch, focal length and target critical dimension."
+   },
+   "analysis": {
+    "zh": "该工具由 xiaokeni2 发布，是免费的单文件网页应用，全部计算在浏览器端完成。它按 IFOV（mrad）=像素间距（µm）/焦距（mm）求瞬时视场，再用目标关键尺寸、距离和 IFOV 计算目标上的线对数；前向模式给出给定距离可达到的等级，反向模式用数值求解器给出目标等级下的最大距离。Johnson N50 阈值设为探测 2、识别 4、辨认 8 个目标上线对，并可调整；预设包括人体 0.5 m、车辆 2.3 m、火焰羽流 1 m、无人机 0.3 m，以及 640×512@12 µm 等探测器与 25–100 mm 镜头。可选简化大气衰减采用 τ=e^(−σR)，并注明忽略 NETD、目标 ΔT 和 MTF。",
+    "en": "The xiaokeni2 tool is a free single-file web app that runs calculations in the browser. It derives IFOV (mrad) as pixel pitch (µm) divided by focal length (mm), then counts line pairs on target from critical dimension, range and IFOV. Forward mode returns the level at a given range; reverse mode solves maximum range for a target level. Johnson N50 thresholds are 2/4/8 cycles for detection/recognition/identification and are adjustable; presets include human 0.5 m, vehicle 2.3 m, fire plume 1 m, drone 0.3 m, 640×512 at 12 µm detectors and 25–100 mm lenses. Optional simplified attenuation uses τ=e^(−σR) and is marked as ignoring NETD, target ΔT and MTF."
+   },
+   "source_ids": [
+    "news-aeca978c40d455649733ee99"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "dual-thermal-camera-recorder",
+   "event_key": "dual-thermal-camera-recorder",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-11-25",
+   "title": {
+    "zh": "双热像仪同步采集与记录装置",
+    "en": "Dual thermal camera recorder"
+   },
+   "summary": {
+    "zh": "该项目分别驱动 FLIR Lepton 3.x 与 Melexis MLX90640，经 USB 串口把原始帧送入 Python 应用并同步录制视频与逐像素数据。",
+    "en": "The project drives a FLIR Lepton 3.x and a Melexis MLX90640 separately, streams raw frames over USB serial to a Python app and records video plus per-pixel data in sync."
+   },
+   "analysis": {
+    "zh": "该项目用两台 Seeed XIAO ESP32-S3 分别驱动 FLIR Lepton 3.x（160×120 辐射测温）和 Melexis MLX90640（32×24 热电堆阵列），各自通过 USB 串口把原始帧送入 Python 应用，实现双路实时显示与同步录制。录制输出包括彩色化视频 .mp4 和逐像素温度 .csv；保存视频采用实测帧率而非固定估计。MLX90640 路径提供平场校准（30 帧平均生成逐像素偏移图）、轻度高斯模糊和按百分位对比度拉伸，最小跨度为 3 °C。串口按各传感器自己的数据包格式传输，坏帧会被丢弃并重新同步。",
+    "en": "Two Seeed XIAO ESP32-S3 boards drive a FLIR Lepton 3.x (160×120 radiometric) and a Melexis MLX90640 (32×24 thermopile array), each streaming raw frames over USB serial to a Python app with synchronized dual recording. Outputs include a colorized .mp4 and a per-pixel .csv; saved video uses the measured capture rate. The MLX90640 path offers flat-field calibration averaging 30 frames into a per-pixel offset map, light Gaussian blur, and percentile contrast stretch with a 3 °C minimum span. Serial transport uses each sensor's own packet format; corrupted frames are dropped and the reader resynchronizes."
+   },
+   "source_ids": [
+    "news-2514dcbd01aadf7ada50bc5e"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "fusion-metrics-matlab-faithful",
+   "event_key": "fusion-metrics-matlab-faithful",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-11-25",
+   "title": {
+    "zh": "fusion-metrics 提供 MATLAB 一致的融合指标",
+    "en": "fusion-metrics offers MATLAB-faithful fusion metrics"
+   },
+   "summary": {
+    "zh": "该 Python 包称逐行移植自 MATLAB 参考实现，并在测试图像上把端口评分与原 .m 文件比对到 1e-12 以内。",
+    "en": "The Python package is described as a line-by-line port of MATLAB reference files, with port scores on test images agreeing with the original .m files to within 1e-12."
+   },
+   "analysis": {
+    "zh": "该项目发布 fusion-metrics Python 包，称其逐行移植自 MATLAB 参考实现，并在测试图像上把 Python 端口与原 .m 文件的评分比对到 1e-12 以内。包内列出 35 项图像融合质量指标，包括 Q^AB/F、MI、NCIE、FMI 和 VIF；目标是为这些常被分散 MATLAB 脚本和临时 Python 重实现算出不同结果的指标提供统一参考实现。项目指出不同灰度转换、conv2(...,'same') 的一像素偏移、直方图 uint8 饱和和边缘细化规则都会造成评分差异。项目说明支持 Python 3.10–3.13，采用 MIT 许可证，并提供 API 文档；一致性结果为项目自述验证，未给出第三方评测。",
+    "en": "fusion-metrics is a Python package described as a line-by-line port of MATLAB reference files; on test images, the original .m files and the Python port agree to within 1e-12. It lists 35 image-fusion quality metrics, including Q^AB/F, MI, NCIE, FMI and VIF, aiming to provide one reference implementation for metrics that scattered MATLAB scripts and ad-hoc Python re-implementations compute differently. It cites gray conversion, a one-pixel conv2(...,'same') shift, uint8 histogram saturation and edge-thinning rules as disagreement sources. It states Python 3.10–3.13 support, an MIT license and API documentation; the agreement is the project's stated verification result."
+   },
+   "source_ids": [
+    "news-cf6703c04fd0f4a0bca31480"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "st-vl53lb-direct-tof",
+   "event_key": "st-vl53lb-direct-tof",
+   "section": "analog",
+   "dimensions": [
+    "analog_ic"
+   ],
+   "event_date": "2026-11-24",
+   "title": {
+    "zh": "STMicroelectronics 发布 VL53LB 直接 ToF 传感器",
+    "en": "STMicroelectronics introduces VL53LB direct ToF sensor"
+   },
+   "summary": {
+    "zh": "STMicroelectronics 发布 FlightSense VL53LB 直接飞行时间测距传感器，称其测距超过 8 米并比上一代小 30%。",
+    "en": "STMicroelectronics introduced the FlightSense VL53LB direct Time-of-Flight ranging sensor, saying it ranges beyond 8 m and is 30% smaller than the previous generation."
+   },
+   "analysis": {
+    "zh": "STMicroelectronics 发布 FlightSense VL53LB 直接飞行时间（dToF）测距传感器，并称其为公司最小的 ToF 测距传感器。新闻稿列出：测距超过 8 米、低主动测距功耗、超紧凑一体化架构，以及视场内多目标检测；相对上一代，封装尺寸缩小 30%。公司列出的应用包括手机相机选择辅助、自动对焦支持、存在感知、障碍物检测和位置跟踪，面向智能手机、机器人及工业系统。上述为发布稿中的产品描述，未说明量产、出货或客户采用情况。",
+    "en": "STMicroelectronics introduced the FlightSense VL53LB direct Time-of-Flight (dToF) ranging sensor, described by the company as its smallest ToF ranging sensor. The announcement lists ranging beyond 8 m, low active-ranging power consumption, an ultracompact all-in-one architecture and multi-object detection in the field of view; it says the package is 30% smaller than the previous generation. It cites camera selection assistance, autofocus support, presence sensing, obstacle detection and position tracking as applications for smartphones, robotics and industrial systems. These are product descriptions; no mass-production, shipment or customer-adoption status is stated."
+   },
+   "source_ids": [
+    "news-6b1996b383d4bef4063bd712"
+   ],
+   "highlight": true,
+   "metric": {
+    "value": "30%",
+    "label": {
+     "zh": "相对上一代封装尺寸缩小",
+     "en": "package size reduction vs previous generation"
+    },
+    "note": {
+     "zh": "ST 发布稿称 VL53LB 比上一代小 30%；未给出绝对尺寸或量产状态。",
+     "en": "ST's announcement states VL53LB is 30% smaller than the previous generation; no absolute dimensions or production status are given."
+    }
+   }
+  }
+ ],
+ "products": [
+  {
+   "id": "vl53lb",
+   "name": {
+    "zh": "VL53LB",
+    "en": "VL53LB"
+   },
+   "organization": {
+    "zh": "STMicroelectronics",
+    "en": "STMicroelectronics"
+   },
+   "version": {
+    "zh": "FlightSense VL53LB",
+    "en": "FlightSense VL53LB"
+   },
+   "release_date": "2026-11-24",
+   "checked_at": "2026-11-30T05:36:21Z",
+   "changes": {
+    "zh": "直接 ToF 测距超过 8 米；相对上一代小 30%；视场内多目标检测。",
+    "en": "Direct ToF ranging beyond 8 m; 30% smaller than previous generation; multi-object detection in the field of view."
+   },
+   "source_ids": [
+    "news-6b1996b383d4bef4063bd712"
+   ],
+   "is_new": true
+  }
+ ],
+ "sources": [
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-raytron-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-raytron-news",
+    "zh": "睿创微纳 · 官方新闻"
+   },
+   "url": "https://www.raytrontek.com/ext/ajax_news.jsp?flag=newsList&nowPage=1&channelId=426"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-dali-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-dali-news",
+    "zh": "大立科技 · 公司新闻"
+   },
+   "url": "https://www.dali-tech.com/about/news/5"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-drs-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-drs-news",
+    "zh": "Leonardo DRS · SEC 公告"
+   },
+   "url": "https://data.sec.gov/submissions/CIK0001833756.json"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-scd-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-scd-news",
+    "zh": "SCD · 官方新闻"
+   },
+   "url": "https://www.scd-infrared.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-lynred-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-lynred-news",
+    "zh": "Lynred · 新闻"
+   },
+   "url": "https://www.lynred.com/news"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-st-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-st-news",
+    "zh": "STMicroelectronics · 新闻中心"
+   },
+   "url": "https://newsroom.st.com/"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-ams-osram-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-ams-osram-news",
+    "zh": "ams OSRAM · 新闻稿"
+   },
+   "url": "https://ams-osram.com/news/press-releases"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-ti-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-ti-news",
+    "zh": "Texas Instruments · 新闻中心"
+   },
+   "url": "https://www.ti.com/about-ti/newsroom.html"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-emberion-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-emberion-news",
+    "zh": "Emberion · 官方新闻"
+   },
+   "url": "https://www.emberion.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-attollo-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-attollo-news",
+    "zh": "Attollo · 公司新闻"
+   },
+   "url": "https://attolloengineering.com/category/company-news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-research",
+   "published_at": null,
+   "title": {
+    "en": "weekly-research",
+    "zh": "arXiv · 红外与读出电路相关研究"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-map-research",
+   "published_at": null,
+   "title": {
+    "en": "weekly-map-research",
+    "zh": "技术地图 · 近30日研究与修订"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-github-fusion",
+   "published_at": null,
+   "title": {
+    "en": "weekly-github-fusion",
+    "zh": "GitHub · 图像融合项目"
+   },
+   "url": "https://github.com/topics/image-fusion"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-github-thermal",
+   "published_at": null,
+   "title": {
+    "en": "weekly-github-thermal",
+    "zh": "GitHub · 热成像项目"
+   },
+   "url": "https://github.com/topics/thermal-imaging"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:19Z",
+   "id": "scan-weekly-github-superres",
+   "published_at": null,
+   "title": {
+    "en": "weekly-github-superres",
+    "zh": "GitHub · 超分项目"
+   },
+   "url": "https://github.com/topics/super-resolution"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:21Z",
+   "id": "news-aeca978c40d455649733ee99",
+   "published_at": "2026-11-29T02:33:53Z",
+   "title": {
+    "en": "xiaokeni2/thermal-camera-dri-calculator",
+    "zh": "xiaokeni2/thermal-camera-dri-calculator"
+   },
+   "url": "https://github.com/xiaokeni2/thermal-camera-dri-calculator"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:21Z",
+   "id": "news-2514dcbd01aadf7ada50bc5e",
+   "published_at": "2026-11-25T13:07:11Z",
+   "title": {
+    "en": "kriszni/dual-thermal-camera",
+    "zh": "kriszni/dual-thermal-camera"
+   },
+   "url": "https://github.com/kriszni/dual-thermal-camera"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:21Z",
+   "id": "news-cf6703c04fd0f4a0bca31480",
+   "published_at": "2026-11-25T07:41:54Z",
+   "title": {
+    "en": "VuVietAnh2309/fusion-metrics",
+    "zh": "VuVietAnh2309/fusion-metrics"
+   },
+   "url": "https://github.com/VuVietAnh2309/fusion-metrics"
+  },
+  {
+   "checked_at": "2026-11-30T05:36:21Z",
+   "id": "news-6b1996b383d4bef4063bd712",
+   "published_at": "2026-11-24T07:00:09Z",
+   "title": {
+    "en": "STMicroelectronics introduces VL53LB, its smallest Time-of-Flight ranging sensor that completes the FlightSense™ portfolio, bringing longer-range depth sensing to slimmer, lower-power devices",
+    "zh": "STMicroelectronics introduces VL53LB, its smallest Time-of-Flight ranging sensor that completes the FlightSense™ portfolio, bringing longer-range depth sensing to slimmer, lower-power devices"
+   },
+   "url": "https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-introduces-vl53lb-its-smallest-time-of-flight-ranging-sensor-p4806.html"
+  }
+ ],
+ "section_notes": {
+  "devices": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "analog": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "digital": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "algorithms": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "software": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "companies": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "policy": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  }
+ }
+}
