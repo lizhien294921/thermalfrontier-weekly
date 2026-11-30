@@ -5,130 +5,119 @@
  "window_start": "2026-11-09T08:30:00+08:00",
  "cutoff_at": "2026-11-16T08:30:00+08:00",
  "headline": {
-  "zh": "免训练热增强、HPDNet matrix-CFAR 与大场景 SAR 基准",
-  "en": "Training-free thermal enhancement, HPDNet matrix-CFAR, and a large-scene SAR benchmark"
+  "zh": "免训练热增强、检测评估与传感算法摘要",
+  "en": "Training-free thermal enhancement, detection evaluation and sensing algorithm abstracts"
  },
  "intro": {
-  "zh": "本期收录四项内容：一项免训练热夜视研究、一个 HPDNet matrix-CFAR 检测器、XLSAR-Bench 基准，以及一种 pix2pix 过火概率方法。",
-  "en": "This issue collects four items: a training-free thermal night-vision study, an HPDNet matrix-CFAR detector, the XLSAR-Bench benchmark, and a pix2pix burned-probability method."
+  "zh": "本期以一项免训练热成像增强与检测研究为主，并收录矩阵-CFAR、野火过火概率与超大 SAR 图像基准的摘要。",
+  "en": "This issue leads with a training-free thermal enhancement and detection study and includes abstracts on matrix-CFAR, wildfire burn probability, and a very-large SAR imagery benchmark."
  },
  "takeaway": {
-  "zh": "所引材料集中于热图像增强与检测、matrix-CFAR 的协方差学习估计、大场景 SAR 基准，以及卫星过火概率估计。",
-  "en": "The cited materials center on thermal-image enhancement and detection, learned covariance estimation for matrix-CFAR, large-scene SAR benchmarking, and satellite burned-probability estimation."
+  "zh": "可核实要点包括：YOLOv8n 在 GTX 1070 上达到 0.713 mAP@0.5 和 49 FPS，768×768 训练分辨率下达到 0.749 mAP@0.5；其余摘要分别描述 HPDNet、pix2pix 过火概率估计与 XLSAR-Bench。",
+  "en": "Verifiable points include YOLOv8n reaching 0.713 mAP@0.5 at 49 FPS on a GTX 1070 and 0.749 mAP@0.5 at 768×768 training resolution; the other abstracts describe HPDNet, pix2pix burn-probability estimation and XLSAR-Bench."
  },
  "closing": {
-  "zh": "本期内容围绕热图像增强与检测研究、matrix-CFAR 协方差估计、大场景 SAR 基准和卫星过火概率估计展开。",
-  "en": "This issue centers on thermal-image enhancement and detection studies, matrix-CFAR covariance estimation, large-scene SAR benchmarking, and satellite burned-probability estimation."
+  "zh": "本期证据集中于热成像增强与检测评估，以及面向传感和遥感的算法摘要。",
+  "en": "This issue's evidence centers on thermal enhancement and detection evaluation, together with algorithm abstracts for sensing and remote sensing."
  },
  "stories": [
   {
-   "id": "thermal-night-vision-training-free",
-   "event_key": "thermal-night-vision-training-free",
+   "id": "thermal-night-vision-clahe-study",
+   "event_key": "nafiz79-thermal-night-vision-training-free-2026",
    "section": "software",
    "dimensions": [
     "software"
    ],
    "event_date": "2026-11-15",
    "title": {
-    "zh": "热夜视的免训练增强：CLAHE 与红外–可见光融合的受控研究",
-    "en": "Training-Free Enhancement for Thermal Night Vision: a controlled study of CLAHE and infrared–visible fusion"
+    "zh": "免训练热增强：CLAHE 未带来显著检测增益",
+    "en": "Training-free thermal enhancement: CLAHE brings no significant detection gain"
    },
    "summary": {
-    "zh": "一项全文研究在 FLIR ADAS v2 与 48 对 TNO 图像上比较轻量检测器、CLAHE 与免训练融合。",
-    "en": "A full-text study compares lightweight detectors, CLAHE, and training-free fusion on FLIR ADAS v2 and 48 TNO pairs."
+    "zh": "一项被 IEEE ICCIT 2026 接收的口头报告研究，在单张 NVIDIA GTX 1070（8 GB）上比较 YOLOv5n、YOLOv8n 与 YOLO11n 在 FLIR ADAS v2 热图像上的检测，并在 48 对 TNO 图像上评估免训练红外-可见光加权融合与 CLAHE。",
+    "en": "A study accepted for oral presentation at IEEE ICCIT 2026 compares YOLOv5n, YOLOv8n and YOLO11n detection on FLIR ADAS v2 thermal images on a single NVIDIA GTX 1070 (8 GB), and evaluates training-free infrared–visible weighted-sum fusion with and without CLAHE on 48 TNO pairs."
    },
    "analysis": {
-    "zh": "在 NVIDIA GTX 1070（8 GB）上，该研究比较 YOLOv5n、YOLOv8n 与 YOLO11n 在 FLIR ADAS v2 热图像上的检测。YOLOv8n 达到 0.713 mAP@0.5、49 FPS；CLAHE 使 mAP@0.5 变化 −0.008 至 −0.010（p≈0.08）。在 768×768 下，YOLOv8n 达到 0.749 mAP@0.5（+0.028，p=0.001）。测试时增强与 SAHI 分块推理使检测变差，因为 FLIR 帧已处于网络输入分辨率。对 48 对 TNO 图像，融合前 CLAHE 使 SSIM 提高 0.07–0.09、BRISQUE 改善 3.7–4.8 点；α=0.6 的融合图像增加热细节且未测得感知质量损失。",
-    "en": "On an NVIDIA GTX 1070 (8 GB), the study compares YOLOv5n, YOLOv8n, and YOLO11n on FLIR ADAS v2 thermal images. YOLOv8n reaches 0.713 mAP@0.5 at 49 FPS; CLAHE changes mAP@0.5 by −0.008 to −0.010 (p≈0.08). At 768×768, YOLOv8n reaches 0.749 mAP@0.5 (+0.028, p=0.001). Test-time augmentation and SAHI tiled inference make detection worse because FLIR frames are already at the network's input resolution. On 48 TNO pairs, CLAHE before fusion improves SSIM by 0.07–0.09 and BRISQUE by 3.7–4.8 points; at α=0.6 the fused image adds thermal detail with no measured loss in perceptual quality."
+    "zh": "研究称，YOLOv8n 在 GTX 1070 上达到 0.713 mAP@0.5 和 49 FPS；在相同设置下，CLAHE 在两种架构上的检测差异为 −0.008 至 −0.010 mAP@0.5，p≈0.08。YOLOv8n 在 768×768 训练分辨率下达到 0.749 mAP@0.5（+0.028，p=0.001）。在 48 对 TNO 图像上，融合前使用 CLAHE 使 SSIM 提高 +0.07–0.09，BRISQUE 改善 3.7–4.8 点，且在每个融合权重下均如此；α=0.6 时融合图像增加热细节且未测得感知质量损失。研究还记录 FLIR ADAS v2 的 RGB 标注与配对热帧不对齐。",
+    "en": "The study reports YOLOv8n reaches 0.713 mAP@0.5 at 49 FPS on a GTX 1070; CLAHE changes detection by −0.008 to −0.010 mAP@0.5 across two architectures, with p≈0.08. YOLOv8n at 768×768 training resolution reaches 0.749 mAP@0.5 (+0.028, p=0.001). On 48 TNO pairs, CLAHE before fusion improves SSIM by +0.07–0.09 and BRISQUE by 3.7–4.8 points at every fusion weight; at α=0.6 the fused image adds thermal detail with no measured loss in perceptual quality. The study also documents that RGB annotations in FLIR ADAS v2 do not line up with paired thermal frames."
    },
    "source_ids": [
     "news-f77690513f543b2f0e5f39b1"
    ],
-   "highlight": true,
-   "metric": {
-    "value": "0.749",
-    "label": {
-     "zh": "YOLOv8n mAP@0.5（768×768）",
-     "en": "YOLOv8n mAP@0.5 at 768×768"
-    },
-    "note": {
-     "zh": "FLIR ADAS v2 热图像；NVIDIA GTX 1070；768×768 训练分辨率；全文研究报告 +0.028，p=0.001。",
-     "en": "FLIR ADAS v2 thermal images; NVIDIA GTX 1070; 768×768 training resolution; full-text study reports +0.028, p=0.001."
-    }
-   }
+   "highlight": true
   },
   {
-   "id": "hpdnet-matrix-cfar",
-   "event_key": "hpdnet-matrix-cfar",
+   "id": "hpddnet-matrix-cfar",
+   "event_key": "hpddnet-matrix-cfar-2026",
    "section": "algorithms",
    "dimensions": [
     "algorithms"
    ],
    "event_date": "2026-11-15",
    "title": {
-    "zh": "HPDNet 用于非均匀杂波中的 matrix-CFAR 几何信号检测",
-    "en": "Hermitian Positive Definite Neural Networks for Matrix-CFAR Geometric Signal Detection in Nonhomogeneous Clutter"
+    "zh": "HPDNet 替代矩阵-CFAR 中的数值优化",
+    "en": "HPDNet replaces numerical optimization in matrix-CFAR"
    },
    "summary": {
-    "zh": "摘要提出将 HPDNet 引入 matrix-CFAR，以学习映射估计协方差矩阵，并在仿真杂波与 IPIX 海杂波上评估。",
-    "en": "The abstract proposes integrating HPDNet into matrix-CFAR to learn covariance-matrix estimates and evaluates it on simulated clutter and IPIX sea clutter."
+    "zh": "一篇摘要提出将 Hermitian positive definite neural network (HPDNet) 集成到 matrix-CFAR 框架，用学习到的几何保持映射从数据直接估计代表性 HPD 协方差矩阵，替代传统数值优化。",
+    "en": "An abstract proposes integrating the Hermitian positive definite neural network (HPDNet) into the matrix-CFAR framework, using a learned geometry-preserving mapping to directly estimate representative HPD covariance matrices from data instead of conventional numerical optimization."
    },
    "analysis": {
-    "zh": "该论文将 HPD 神经网络（HPDNet）引入 matrix-CFAR 框架，以学习到的保几何映射替代迭代数值优化，直接从数据估计代表性 Hermitian 正定协方差矩阵。它在仿真复合高斯杂波与真实 IPIX 海杂波上，用仿射不变 Riemannian、对数欧氏与 Bures–Wasserstein 度量下的均值和中位数评估 MIG 检测器；HPDNet 仅用仿真数据训练。摘要报告测试计算成本显著降低，同时保持检测性能与稳健性。仅摘要覆盖，全文未存档。",
-    "en": "The paper integrates an HPD neural network (HPDNet) into matrix-CFAR, replacing iterative numerical optimization with a learned geometry-preserving mapping that estimates representative Hermitian positive definite covariance matrices from data. It evaluates MIG detectors using means and medians under affine-invariant Riemannian, log-Euclidean, and Bures–Wasserstein metrics on simulated compound-Gaussian clutter and real IPIX sea clutter; HPDNet is trained solely on simulated data. The abstract reports significantly lower testing computational cost while maintaining detection performance and robustness. abstract coverage; full text not on file"
+    "zh": "该摘要报告，在仿真复合高斯杂波和真实 IPIX 海杂波上，对仿射不变黎曼度量、LE 度量与 Bures–Wasserstein 度量下的均值和中值 MIG 检测器进行评估；HPDNet 仅在仿真数据上训练。结果显示测试阶段计算成本显著降低，同时保持检测性能与稳健性。仅摘要覆盖，全文未存档。",
+    "en": "The abstract reports evaluation on simulated compound-Gaussian clutter and real IPIX sea clutter for MIG detectors using means and medians under affine-invariant Riemannian, LE and Bures–Wasserstein metrics; HPDNet is trained solely on simulated data. Results show a significant reduction of computational cost in testing while maintaining detection performance and robustness. Abstract coverage; full text not on file."
    },
    "source_ids": [
     "news-9d039782a3d610384d90c4e4"
    ],
-   "highlight": true
+   "highlight": false
+  },
+  {
+   "id": "pix2pix-burn-probability",
+   "event_key": "pix2pix-burn-probability-2026",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-11-15",
+   "title": {
+    "zh": "pix2pix 将 Landsat 指数映射为过火概率",
+    "en": "pix2pix maps Landsat indices to burn probability"
+   },
+   "summary": {
+    "zh": "一篇摘要提出一种近实时方法，利用卫星图像估计全球任意位置的过火概率；该方法用 pix2pix 模型把由 Landsat 8/9 图像计算出的预处理指数转换为 USGS Burn Probability 的近似值，并以 RMSE 比较近似结果。",
+    "en": "An abstract presents a near real-time method that estimates burned probability anywhere in the world using satellite images; it uses a pix2pix model to translate a preprocessed index calculated from Landsat 8/9 images into an approximation of USGS Burn Probability, and compares the approximation using RMSE."
+   },
+   "analysis": {
+    "zh": "该摘要说明，这一基于机器学习的方法可在最少人工干预下自动化，与其他同期方法相比时间延迟和地理限制显著更少；文中包含实验结果，并用 RMSE 分数将近似值与 USGS Burn Probability 比较。仅摘要覆盖，全文未存档。",
+    "en": "The abstract states that this machine-learning-based approach can be automated with minimal human intervention, with significantly fewer time delays and geographic restrictions than other contemporary methods; it includes experimental results and compares the approximation with USGS Burn Probability using an RMSE score. Abstract coverage; full text not on file."
+   },
+   "source_ids": [
+    "news-bde8c440290dc3c9bc2f7a40"
+   ],
+   "highlight": false
   },
   {
    "id": "xlsar-bench",
-   "event_key": "xlsar-bench",
+   "event_key": "xlsar-bench-2026",
    "section": "algorithms",
    "dimensions": [
     "algorithms"
    ],
    "event_date": "2026-11-14",
    "title": {
-    "zh": "XLSAR-Bench：面向超大 SAR 影像的多模态大模型理解基准",
-    "en": "XLSAR-Bench: Towards Extremely Large SAR Imagery Understanding of MLLMs"
+    "zh": "XLSAR-Bench 评估 MLLM 的超大 SAR 场景理解",
+    "en": "XLSAR-Bench evaluates MLLM understanding of very large SAR scenes"
    },
    "summary": {
-    "zh": "摘要介绍一个含 405 幅大尺寸 SAR 图像和十项任务的多模态大模型基准。",
-    "en": "The abstract introduces a multimodal large-language-model benchmark with 405 large SAR images and ten tasks."
+    "zh": "XLSAR-Bench 是面向多模态大模型（MLLM）超大场景 SAR 图像理解的综合基准，包含 405 张平均 7153×7153 像素的图像和十项任务，所有评估样本经人工标注并由半自动标注器辅助。",
+    "en": "XLSAR-Bench is a comprehensive benchmark for evaluating multimodal large language models (MLLMs) in large-scene SAR imagery understanding; it comprises 405 images with an average size of 7153×7153 pixels and ten tasks, with all evaluation samples annotated manually and assisted by a semi-automatic captioner."
    },
    "analysis": {
-    "zh": "该论文提出 XLSAR-Bench，用于评估多模态大语言模型在大场景 SAR 影像上的感知与推理能力。基准包含 405 幅图像，平均尺寸 7153×7153 像素，十项任务覆盖视觉问答、视觉定位和详细图像描述；所有评估样本均经人工标注，并辅以半自动描述器。对通用与领域专用模型的实验显示，理解大 SAR 场景并准确感知小目标仍存在持续挑战。该基准已开源。仅摘要覆盖，全文未存档。",
-    "en": "The paper presents XLSAR-Bench for evaluating the perception and reasoning capabilities of multimodal large language models on large-scene SAR imagery. The benchmark contains 405 images with an average size of 7153×7153 pixels and ten tasks spanning visual question answering, visual grounding, and detailed image captioning; all evaluation samples are manually annotated with assistance from a semi-automatic captioner. Experiments with general-purpose and domain-specific models reveal persistent challenges in understanding large SAR scenes and accurately perceiving small targets. The benchmark is open-sourced. abstract coverage; full text not on file"
+    "zh": "该摘要称，XLSAR-Bench 的十项任务覆盖视觉问答、视觉定位和详细图像描述，用于同时评估全局语义解释与细粒度目标感知；通用和领域专用 MLLM 的实验结果显示，理解大场景 SAR 和准确感知小目标仍存在持续挑战。该基准已开源。仅摘要覆盖，全文未存档。",
+    "en": "The abstract states that the ten tasks in XLSAR-Bench span visual question answering, visual grounding and detailed image captioning, assessing global semantic interpretation and fine-grained target perception together; experimental results from general-purpose and domain-specific MLLMs reveal persistent challenges in understanding large SAR scenes and accurately perceiving small targets. The benchmark is open-sourced. Abstract coverage; full text not on file."
    },
    "source_ids": [
     "news-7b1fbf409232cf89c8cd9d45"
-   ],
-   "highlight": true
-  },
-  {
-   "id": "wildfire-burn-probability",
-   "event_key": "wildfire-burn-probability",
-   "section": "algorithms",
-   "dimensions": [
-    "algorithms"
-   ],
-   "event_date": "2026-11-15",
-   "title": {
-    "zh": "基于机器学习的近实时野火过火区识别",
-    "en": "Machine Learning for Near Real-Time Identification of Wildfire Burned Areas"
-   },
-   "summary": {
-    "zh": "摘要描述一种用 pix2pix 将 Landsat 8/9 指数转换为 USGS Burn Probability 近似值的方法。",
-    "en": "The abstract describes a pix2pix method that translates Landsat 8/9 indices into an approximation of USGS Burn Probability."
-   },
-   "analysis": {
-    "zh": "该论文提出一种近实时方法，利用卫星图像估计全球任意位置的过火概率。方法采用 pix2pix 模型，将基于 Landsat 8/9 图像计算的预处理指数转换为 USGS Burn Probability 的近似值，以给出逐像素燃烧概率。文中称该方法基于机器学习，可在最少人工干预下自动化，并较其他 contemporaneous 方法显著减少时间延迟与地理限制。实验使用 RMSE 分数将近似值与 USGS Burn Probability 比较。仅摘要覆盖，全文未存档。",
-    "en": "The paper presents a near real-time method that estimates burned probability anywhere in the world using satellite images. The approach uses a pix2pix model to translate a preprocessed index calculated from Landsat 8/9 images into an approximate of USGS Burn Probability indicating per-pixel burn probability. It is described as machine-learning-based, automatable with minimal human intervention, and with significantly less time delay and fewer geographic restrictions than other contemporary methods. Experiments compare the approximation with USGS Burn Probability using an RMSE score. abstract coverage; full text not on file"
-   },
-   "source_ids": [
-    "news-bde8c440290dc3c9bc2f7a40"
    ],
    "highlight": false
   }
@@ -136,7 +125,7 @@
  "products": [],
  "sources": [
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-raytron-news",
    "published_at": null,
    "title": {
@@ -146,7 +135,7 @@
    "url": "https://www.raytrontek.com/ext/ajax_news.jsp?flag=newsList&nowPage=1&channelId=426"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-dali-news",
    "published_at": null,
    "title": {
@@ -156,7 +145,7 @@
    "url": "https://www.dali-tech.com/about/news/5"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-drs-news",
    "published_at": null,
    "title": {
@@ -166,7 +155,7 @@
    "url": "https://data.sec.gov/submissions/CIK0001833756.json"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-scd-news",
    "published_at": null,
    "title": {
@@ -176,7 +165,7 @@
    "url": "https://www.scd-infrared.com/news/feed/"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-lynred-news",
    "published_at": null,
    "title": {
@@ -186,7 +175,7 @@
    "url": "https://www.lynred.com/news"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-st-news",
    "published_at": null,
    "title": {
@@ -196,7 +185,7 @@
    "url": "https://newsroom.st.com/"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-ams-osram-news",
    "published_at": null,
    "title": {
@@ -206,7 +195,7 @@
    "url": "https://ams-osram.com/news/press-releases"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-ti-news",
    "published_at": null,
    "title": {
@@ -216,7 +205,7 @@
    "url": "https://www.ti.com/about-ti/newsroom.html"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-emberion-news",
    "published_at": null,
    "title": {
@@ -226,7 +215,7 @@
    "url": "https://www.emberion.com/news/feed/"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-attollo-news",
    "published_at": null,
    "title": {
@@ -236,7 +225,7 @@
    "url": "https://attolloengineering.com/category/company-news/feed/"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-research",
    "published_at": null,
    "title": {
@@ -246,7 +235,7 @@
    "url": "https://export.arxiv.org/api/query"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-map-research",
    "published_at": null,
    "title": {
@@ -256,7 +245,7 @@
    "url": "https://export.arxiv.org/api/query"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-github-fusion",
    "published_at": null,
    "title": {
@@ -266,7 +255,7 @@
    "url": "https://github.com/topics/image-fusion"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-github-thermal",
    "published_at": null,
    "title": {
@@ -276,7 +265,7 @@
    "url": "https://github.com/topics/thermal-imaging"
   },
   {
-   "checked_at": "2026-11-30T03:30:03Z",
+   "checked_at": "2026-11-30T03:43:53Z",
    "id": "scan-weekly-github-superres",
    "published_at": null,
    "title": {
@@ -286,7 +275,7 @@
    "url": "https://github.com/topics/super-resolution"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-f77690513f543b2f0e5f39b1",
    "published_at": "2026-11-15T18:23:39Z",
    "title": {
@@ -296,17 +285,17 @@
    "url": "https://github.com/nafiz79/thermal-night-vision"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-bde8c440290dc3c9bc2f7a40",
    "published_at": "2026-11-15T14:29:42Z",
    "title": {
-    "zh": "Machine Learning for Near Real-Time Identification of Wildfire Burned Areas",
+    "zh": "基于机器学习的野火过火区近实时识别",
     "en": "Machine Learning for Near Real-Time Identification of Wildfire Burned Areas"
    },
    "url": "https://arxiv.org/abs/2611.20036v1"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-3b74f6536a985d81e7733a09",
    "published_at": "2026-11-15T11:52:41Z",
    "title": {
@@ -316,7 +305,7 @@
    "url": "https://arxiv.org/abs/2611.19955v1"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-447c83b447c4d1ef2eee3fff",
    "published_at": "2026-11-15T08:08:23Z",
    "title": {
@@ -326,7 +315,7 @@
    "url": "https://arxiv.org/abs/2611.19865v1"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-e9128cd057fcfecff118139f",
    "published_at": "2026-11-15T08:01:41Z",
    "title": {
@@ -336,17 +325,17 @@
    "url": "https://arxiv.org/abs/2611.19860v1"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-9d039782a3d610384d90c4e4",
    "published_at": "2026-11-15T06:00:34Z",
    "title": {
-    "zh": "Hermitian Positive Definite Neural Networks for Matrix-CFAR Geometric Signal Detection in Nonhomogeneous Clutter",
+    "zh": "用于非均匀杂波中矩阵-CFAR 几何信号检测的 Hermitian 正定神经网络",
     "en": "Hermitian Positive Definite Neural Networks for Matrix-CFAR Geometric Signal Detection in Nonhomogeneous Clutter"
    },
    "url": "https://arxiv.org/abs/2611.19820v1"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-040cb404bd44473350c37a8c",
    "published_at": "2026-11-14T17:21:45Z",
    "title": {
@@ -356,7 +345,7 @@
    "url": "https://arxiv.org/abs/2611.19515v1"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-d894ec9a9b8d013f88f317e9",
    "published_at": "2026-11-14T16:53:44Z",
    "title": {
@@ -366,7 +355,7 @@
    "url": "https://arxiv.org/abs/2611.19503v1"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-b874368ea6b8cf0aeb2f003d",
    "published_at": "2026-11-14T15:23:47Z",
    "title": {
@@ -376,17 +365,17 @@
    "url": "https://arxiv.org/abs/2611.19456v1"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-7b1fbf409232cf89c8cd9d45",
    "published_at": "2026-11-14T12:07:25Z",
    "title": {
-    "zh": "XLSAR-Bench: Towards Extremely Large SAR Imagery Understanding of MLLMs",
+    "zh": "XLSAR-Bench：面向 MLLMs 的超大 SAR 图像理解",
     "en": "XLSAR-Bench: Towards Extremely Large SAR Imagery Understanding of MLLMs"
    },
    "url": "https://arxiv.org/abs/2611.19364v1"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-a75387405e26b4a496eeb69a",
    "published_at": "2026-11-14T10:11:33Z",
    "title": {
@@ -396,7 +385,7 @@
    "url": "https://arxiv.org/abs/2611.19309v1"
   },
   {
-   "checked_at": "2026-11-30T03:30:06Z",
+   "checked_at": "2026-11-30T03:43:55Z",
    "id": "news-fdf7358c8fcfe1143c9b1738",
    "published_at": "2026-11-14T09:24:23Z",
    "title": {
