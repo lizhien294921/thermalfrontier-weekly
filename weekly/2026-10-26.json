@@ -1,0 +1,486 @@
+{
+ "schema_version": "thermalfrontier.weekly.v1",
+ "date": "2026-10-26",
+ "kind": "weekly",
+ "window_start": "2026-10-19T08:30:00+08:00",
+ "cutoff_at": "2026-10-26T08:30:00+08:00",
+ "headline": {
+  "zh": "ThermalFrontier 周报：SAR 成像、MiLAC 波束成形、RFIC 建模、流媒体超分与 TI 票据",
+  "en": "ThermalFrontier Weekly: SAR formation, MiLAC beamforming, RFIC modeling, streaming SR and TI notes"
+ },
+ "intro": {
+  "zh": "本期收录 2026 年 10 月 24 日至 26 日已核实条目，涵盖开源 SAR 成像库、混合数字-MiLAC 波束成形摘要、RFIC 无源器件神经建模摘要、Bicubic++ 风格流媒体超分仓库以及德州仪器票据定价。",
+  "en": "This issue collects verified items dated October 24–26, 2026, covering an open-source SAR image-formation library, a hybrid digital-MiLAC beamforming abstract, a neural modeling abstract for RFIC passives, a Bicubic++-style streaming super-resolution repository and Texas Instruments note pricing."
+ },
+ "takeaway": {
+  "zh": "这些条目报告模拟或摘要结果、仓库工具链以及一项融资交易；本期不包含产品发布。",
+  "en": "The items report simulated or abstract results, repository tooling and a financing transaction; no product release is included."
+ },
+ "closing": {
+  "zh": "本期证据集中于 SAR 成像、混合波束成形与 RFIC 建模摘要、流媒体超分工具链以及一项半导体融资交易。",
+  "en": "This issue’s evidence centers on SAR image formation, hybrid beamforming and RFIC modeling abstracts, streaming super-resolution tooling and a semiconductor financing transaction."
+ },
+ "stories": [
+  {
+   "id": "fastsar-sar-formation",
+   "event_key": "fastsar-open-source-sar-2026-10-24",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-10-24",
+   "title": {
+    "zh": "FastSAR 报告在 CPU、GPU 与 TPU 上的因子化 SAR 成像",
+    "en": "FastSAR reports factorized SAR image formation across CPUs, GPUs and TPUs"
+   },
+   "summary": {
+    "zh": "一份摘要介绍一个开源库，在同一 Python 接口后提供因子化反投影、精确反投影和极坐标格式。",
+    "en": "An abstract describes an open-source library with factorized backprojection, exact backprojection and polar format behind one Python interface."
+   },
+   "analysis": {
+    "zh": "FastSAR 是面向 CPU、NVIDIA GPU 和 Google TPU 的开源 SAR 成像库。摘要称，对 12,207×8,808 像素的 Umbra 巴拿马运河图像，精确反投影需要 1.6 万亿次插值读取，而因子化核在 16 vCPU 实例上 11.2 秒成像、在 NVIDIA L4 上 3.0 秒、在 H100 上 0.6 秒、在 TPU v6e 上 2.9 秒。摘要报告，在六个云设备、三个区域上，相对 float64 精确反投影的误差为 -56 至 -63 dB，并称 L4 以每千幅图像 0.59 美元给出最低成本。仅摘要覆盖，全文未存档。",
+    "en": "FastSAR is an open-source SAR image-formation library for CPUs, NVIDIA GPUs and Google TPUs. For the 12,207 by 8,808 pixel Umbra Panama Canal image, the abstract says exact backprojection needs 1.6 trillion interpolated reads, while factorized kernels form it in 11.2 s on a 16-vCPU instance, 3.0 s on an NVIDIA L4, 0.6 s on an H100 and 2.9 s on a TPU v6e. It reports errors of -56 to -63 dB relative to a float64 exact backprojection in three regions over six cloud devices, and says the L4 gives the lowest cost at 0.59 US dollars per thousand images. abstract coverage; full text not on file."
+   },
+   "source_ids": [
+    "news-eda542064d7654c4e8a54905"
+   ],
+   "highlight": true,
+   "metric": {
+    "value": "11.2 s",
+    "label": {
+     "zh": "16 vCPU 实例上因子化核成像时间",
+     "en": "Factorized-kernel image formation on 16 vCPU"
+    },
+    "note": {
+     "zh": "Umbra 巴拿马运河 12,207×8,808 图像；摘要范围。",
+     "en": "Umbra Panama Canal 12,207 by 8,808 image; abstract scope."
+    }
+   }
+  },
+  {
+   "id": "milac-hybrid-beamforming",
+   "event_key": "milac-hybrid-beamforming-2026-10-25",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-10-25",
+   "title": {
+    "zh": "面向多用户 MISO-OFDM 的混合数字-MiLAC 波束成形建模",
+    "en": "Hybrid digital-MiLAC beamforming modeled for multiuser MISO-OFDM"
+   },
+   "summary": {
+    "zh": "摘要分析频率相关 MiLAC 电路模型，以及联合优化数字与 MiLAC 波束成形器的块坐标下降算法。",
+    "en": "The abstract analyzes a frequency-dependent MiLAC circuit model and a block coordinate descent algorithm that jointly optimizes digital and MiLAC beamformers."
+   },
+   "analysis": {
+    "zh": "摘要研究带频率相关 MiLAC 电路模型的多用户 MISO-OFDM 系统混合数字-MiLAC 波束成形。摘要指出，单个 MiLAC 电路通常无法在所有子载波上同时匹配期望波束方向。块坐标下降算法联合优化数字与 MiLAC 波束成形器以最大化平均和速率。仿真报告，在 64 根发射天线和 4 个数据流下，该设计仅用 8 条射频链达到数字和速率的 96.3%；在高度频率选择性信道并使用 4 条射频链时，相对传统混合设计获得 48% 的和速率增益。仅摘要覆盖，全文未存档。",
+    "en": "The abstract examines hybrid digital-MiLAC beamforming for multiuser MISO-OFDM systems with a frequency-dependent MiLAC circuit model. It states that a single MiLAC circuit generally cannot match desired beamforming directions across all subcarriers. A block coordinate descent algorithm jointly optimizes digital and MiLAC beamformers for average sum-rate maximization. Simulations report that with 64 transmit antennas and 4 data streams the design attains 96.3% of the digital sum-rate using only 8 RF chains, and with 4 RF chains under highly frequency-selective channels it provides a 48% sum-rate gain over the conventional hybrid design. abstract coverage; full text not on file."
+   },
+   "source_ids": [
+    "news-caf0524ae085143b64aa1a0e"
+   ],
+   "highlight": true,
+   "metric": {
+    "value": "96.3%",
+    "label": {
+     "zh": "64 根天线、4 数据流下达到的数字和速率",
+     "en": "Digital sum-rate attained with 64 antennas and 4 streams"
+    },
+    "note": {
+     "zh": "仅用 8 条射频链；摘要中的仿真结果。",
+     "en": "Using only 8 RF chains; simulation result in abstract."
+    }
+   }
+  },
+  {
+   "id": "rfic-neural-passives",
+   "event_key": "rfic-neural-passives-2026-10-25",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-10-25",
+   "title": {
+    "zh": "神经框架预测自由形态 RFIC 无源器件的电磁响应与设计性能",
+    "en": "Neural framework predicts EM response and design performance for free-form RFIC passives"
+   },
+   "summary": {
+    "zh": "摘要提出端到端神经框架，在不同频率与电路环境下预测电磁响应和下游设计性能。",
+    "en": "The abstract proposes an end-to-end neural framework that predicts EM response and downstream design performance under varying frequency and circuit contexts."
+   },
+   "analysis": {
+    "zh": "摘要提出面向自由形态 RFIC 无源器件的端到端神经框架，在不同频率与电路环境下预测电磁响应和下游设计性能。该框架将频率条件神经模拟器与电路条件神经求解器结合，模拟器输出显式电磁响应与互补响应，并带有依赖正则项。一个 2100 万参数模型在广泛频率范围、电路环境和无源匹配设置下报告几乎所有目标 R² > 0.98，摘要称其评估比传统电磁仿真快多个数量级。仅摘要覆盖，全文未存档。",
+    "en": "The abstract proposes an end-to-end neural framework for free-form RFIC passives that predicts EM response and downstream design performance under varying frequency and circuit contexts. It combines a frequency-conditioned neural simulator with a circuit-conditioned neural solver, and the simulator outputs an explicit EM response plus a complementary response with a dependence regularizer. A 21M-parameter model reports R² > 0.98 for almost all targets across a broad frequency range, circuit contexts and passive matching settings, and the abstract says evaluation is orders of magnitude faster than traditional EM simulation. abstract coverage; full text not on file."
+   },
+   "source_ids": [
+    "news-5f4f1e4e70087fd751ad6826"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "bicubicpp-streaming-sr",
+   "event_key": "bicubicpp-streaming-sr-2026-10-25",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-10-25",
+   "title": {
+    "zh": "Bicubic++ 风格流媒体超分仓库发布训练与着色器导出工具",
+    "en": "Bicubic++-style streaming super-resolution repository releases training and shader-export tooling"
+   },
+   "summary": {
+    "zh": "该仓库面向 1440p 至 4K 的视频流媒体上采样，包含训练、评估与 Magpie HLSL 效果导出。",
+    "en": "The repository targets video streaming upscaling from 1440p to 4K and includes training, evaluation and Magpie HLSL effect export."
+   },
+   "analysis": {
+    "zh": "该仓库为面向 1440p 至 4K 视频流媒体上采样的 Bicubic++ 风格超分模型提供训练、评估与着色器导出工具。其 train_multi.py 包含多尺度训练、五种损失模式、灰度增强与逐平面权重；export/gen_effect_v2.py 将检查点转换为适用于任意通道数的多遍 Magpie HLSL 效果。评估脚本包括逐遍 fxc 编译检查、频率响应分析与增益对 CRF 测量。README 给出每 LR 像素成本为 6.75·c + 4.5·c² + 2.25·c·conv_out，其中 conv_out = (2·sr)²·3。",
+    "en": "The repository provides training, evaluation and shader-export tooling for a Bicubic++-style super-resolution model aimed at video streaming upscaling from 1440p to 4K. Its train_multi.py includes multi-scale training, five loss modes, grey augmentation and per-plane weights; export/gen_effect_v2.py turns a checkpoint into a multi-pass Magpie HLSL effect for any channel count. Evaluation scripts include per-pass fxc compilation checks, frequency-response analysis and gain-versus-CRF measurement. The README gives cost per LR pixel as 6.75·c + 4.5·c² + 2.25·c·conv_out, with conv_out = (2·sr)²·3."
+   },
+   "source_ids": [
+    "news-eaae9354eea1c7d0233bd8fb"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "ti-notes-pricing",
+   "event_key": "ti-notes-pricing-2026-10-26",
+   "section": "analog",
+   "dimensions": [
+    "analog_ic"
+   ],
+   "event_date": "2026-10-26",
+   "title": {
+    "zh": "德州仪器为 20 亿美元高级无担保票据定价",
+    "en": "Texas Instruments prices $2.0 billion of senior unsecured notes"
+   },
+   "summary": {
+    "zh": "这四组票据预计于 2026 年 11 月 9 日发行，募集资金拟用于为收购 Silicon Laboratories 的部分购买价款融资。",
+    "en": "The four-series offering is expected to be issued on November 9, 2026, and proceeds are intended to finance part of the purchase price for the acquisition of Silicon Laboratories."
+   },
+   "analysis": {
+    "zh": "德州仪器宣布为四组高级无担保票据定价，本金总额为 20 亿美元。四组票据分别为：5.000% 票面利率、2028 年 11 月 9 日到期的 5 亿美元；5.350%、2031 年 11 月 9 日到期的 5 亿美元；5.500%、2033 年 11 月 9 日到期的 5 亿美元；以及 5.750%、2036 年 11 月 9 日到期的 5 亿美元。票据预计于 2026 年 11 月 9 日发行。德州仪器表示，拟将募集资金用于为收购 Silicon Laboratories Inc. 的部分购买价款融资，并支付相关费用和开支。",
+    "en": "Texas Instruments announced the pricing of four series of senior unsecured notes for an aggregate principal amount of $2.0 billion. The series are $500 million of 5.000% notes due November 9, 2028; $500 million of 5.350% notes due November 9, 2031; $500 million of 5.500% notes due November 9, 2033; and $500 million of 5.750% notes due November 9, 2036. The notes are expected to be issued on November 9, 2026. TI says it expects to use the proceeds to finance a portion of the purchase price for the acquisition of Silicon Laboratories Inc. and to pay related fees and expenses."
+   },
+   "source_ids": [
+    "news-9bcb250e99a1839ee0f9e935"
+   ],
+   "highlight": true,
+   "metric": {
+    "value": "$2.0 billion",
+    "label": {
+     "zh": "票据本金总额",
+     "en": "Aggregate principal amount of notes"
+    },
+    "note": {
+     "zh": "四组各 5 亿美元高级无担保票据；2026 年 10 月 26 日定价公告。",
+     "en": "Four series of $500 million senior unsecured notes; pricing announced October 26, 2026."
+    }
+   }
+  }
+ ],
+ "products": [],
+ "sources": [
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-raytron-news",
+   "published_at": null,
+   "title": {
+    "zh": "睿创微纳 · 官方新闻",
+    "en": "weekly-raytron-news"
+   },
+   "url": "https://www.raytrontek.com/ext/ajax_news.jsp?flag=newsList&nowPage=1&channelId=426"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-dali-news",
+   "published_at": null,
+   "title": {
+    "zh": "大立科技 · 公司新闻",
+    "en": "weekly-dali-news"
+   },
+   "url": "https://www.dali-tech.com/about/news/5"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-drs-news",
+   "published_at": null,
+   "title": {
+    "zh": "Leonardo DRS · SEC 公告",
+    "en": "weekly-drs-news"
+   },
+   "url": "https://data.sec.gov/submissions/CIK0001833756.json"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-scd-news",
+   "published_at": null,
+   "title": {
+    "zh": "SCD · 官方新闻",
+    "en": "weekly-scd-news"
+   },
+   "url": "https://www.scd-infrared.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-lynred-news",
+   "published_at": null,
+   "title": {
+    "zh": "Lynred · 新闻",
+    "en": "weekly-lynred-news"
+   },
+   "url": "https://www.lynred.com/news"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-st-news",
+   "published_at": null,
+   "title": {
+    "zh": "STMicroelectronics · 新闻中心",
+    "en": "weekly-st-news"
+   },
+   "url": "https://newsroom.st.com/"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-ams-osram-news",
+   "published_at": null,
+   "title": {
+    "zh": "ams OSRAM · 新闻稿",
+    "en": "weekly-ams-osram-news"
+   },
+   "url": "https://ams-osram.com/news/press-releases"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-ti-news",
+   "published_at": null,
+   "title": {
+    "zh": "Texas Instruments · 新闻中心",
+    "en": "weekly-ti-news"
+   },
+   "url": "https://www.ti.com/about-ti/newsroom.html"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-emberion-news",
+   "published_at": null,
+   "title": {
+    "zh": "Emberion · 官方新闻",
+    "en": "weekly-emberion-news"
+   },
+   "url": "https://www.emberion.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-attollo-news",
+   "published_at": null,
+   "title": {
+    "zh": "Attollo · 公司新闻",
+    "en": "weekly-attollo-news"
+   },
+   "url": "https://attolloengineering.com/category/company-news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-research",
+   "published_at": null,
+   "title": {
+    "zh": "arXiv · 红外与读出电路相关研究",
+    "en": "weekly-research"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-map-research",
+   "published_at": null,
+   "title": {
+    "zh": "技术地图 · 近30日研究与修订",
+    "en": "weekly-map-research"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-github-fusion",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 图像融合项目",
+    "en": "weekly-github-fusion"
+   },
+   "url": "https://github.com/topics/image-fusion"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-github-thermal",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 热成像项目",
+    "en": "weekly-github-thermal"
+   },
+   "url": "https://github.com/topics/thermal-imaging"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:34Z",
+   "id": "scan-weekly-github-superres",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 超分项目",
+    "en": "weekly-github-superres"
+   },
+   "url": "https://github.com/topics/super-resolution"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-9bcb250e99a1839ee0f9e935",
+   "published_at": "2026-10-26",
+   "title": {
+    "zh": "德州仪器为 20 亿美元投资级票据定价",
+    "en": "Texas Instruments prices $2.0 billion of investment grade notes"
+   },
+   "url": "https://www.ti.com/about-ti/newsroom/news-releases/2026/2026-10-26-texas-instruments-prices--2-0-billion-of-investment-grade-notes.html"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-caf0524ae085143b64aa1a0e",
+   "published_at": "2026-10-25T21:59:19Z",
+   "title": {
+    "zh": "多用户 MIMO-OFDM 系统的频率相关混合数字与微波线性模拟计算机（MiLAC）波束成形",
+    "en": "Frequency-Dependent Hybrid Digital and Microwave Linear Analog Computer (MiLAC) Beamforming for Multiuser MIMO-OFDM Systems"
+   },
+   "url": "https://arxiv.org/abs/2610.34603v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-bf4790efe82d9854867af63d",
+   "published_at": "2026-10-25T19:43:28Z",
+   "title": {
+    "en": "Acute Stroke Classification Using Asymmetric Data Standardization and Orthogonal-Focal Loss Optimized CNN-ViT Cross-Attention Fusion: A Multicenter External Validation Study",
+    "zh": "Acute Stroke Classification Using Asymmetric Data Standardization and Orthogonal-Focal Loss Optimized CNN-ViT Cross-Attention Fusion: A Multicenter External Validation Study"
+   },
+   "url": "https://arxiv.org/abs/2610.34529v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-a46dd10a0c856f311c217a61",
+   "published_at": "2026-10-25T18:01:17Z",
+   "title": {
+    "en": "Space-Time Stacked Intelligent Metasurfaces for Doppler-Resilient LEO Broadcasting",
+    "zh": "Space-Time Stacked Intelligent Metasurfaces for Doppler-Resilient LEO Broadcasting"
+   },
+   "url": "https://arxiv.org/abs/2610.34479v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-87ba2e5967128165f1780c1b",
+   "published_at": "2026-10-25T17:39:35Z",
+   "title": {
+    "en": "GNSS Anomaly Detection in Urban Canyons: A Comprehensive Survey of Multimodal Visibility Inference",
+    "zh": "GNSS Anomaly Detection in Urban Canyons: A Comprehensive Survey of Multimodal Visibility Inference"
+   },
+   "url": "https://arxiv.org/abs/2610.34468v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-5f4f1e4e70087fd751ad6826",
+   "published_at": "2026-10-25T17:34:57Z",
+   "title": {
+    "zh": "自由形态 RFIC 无源器件电磁响应与设计性能的端到端神经建模",
+    "en": "End-to-End Neural Modeling of EM Response and Design Performance for Free-Form RFIC Passives"
+   },
+   "url": "https://arxiv.org/abs/2610.34462v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-8156a27f93dbb09e61ffe5a3",
+   "published_at": "2026-10-25T13:35:50Z",
+   "title": {
+    "en": "Synergizing Wireless Foundation Models and LLMs: A Multi-Task Framework for MA Systems",
+    "zh": "Synergizing Wireless Foundation Models and LLMs: A Multi-Task Framework for MA Systems"
+   },
+   "url": "https://arxiv.org/abs/2610.34285v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-eaae9354eea1c7d0233bd8fb",
+   "published_at": "2026-10-25T11:17:34Z",
+   "title": {
+    "zh": "Skloptorr/bicubicpp-streaming-sr",
+    "en": "Skloptorr/bicubicpp-streaming-sr"
+   },
+   "url": "https://github.com/Skloptorr/bicubicpp-streaming-sr"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-8829b993431dc8a1dca2b56d",
+   "published_at": "2026-10-25T06:29:12Z",
+   "title": {
+    "en": "Secure Integrated Sensing and Communications with Movable Beyond-Diagonal RIS",
+    "zh": "Secure Integrated Sensing and Communications with Movable Beyond-Diagonal RIS"
+   },
+   "url": "https://arxiv.org/abs/2610.34088v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-8014f04dacf4b03e42984375",
+   "published_at": "2026-10-25T05:47:42Z",
+   "title": {
+    "en": "Self-Supervised Passive WiFi CSI-Based Motion Tracking with Physics-Informed Deep SSM",
+    "zh": "Self-Supervised Passive WiFi CSI-Based Motion Tracking with Physics-Informed Deep SSM"
+   },
+   "url": "https://arxiv.org/abs/2610.34082v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-eda542064d7654c4e8a54905",
+   "published_at": "2026-10-24T21:47:12Z",
+   "title": {
+    "zh": "FastSAR：在 CPU、GPU 与 TPU 上的高通量、高保真开源 SAR 成像",
+    "en": "FastSAR: High-Throughput, High-Fidelity Open-Source SAR Image Formation on CPUs, GPUs and TPUs"
+   },
+   "url": "https://arxiv.org/abs/2610.33932v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:33:36Z",
+   "id": "news-c2956fd050162d7aca9008f1",
+   "published_at": "2026-10-24T21:47:12Z",
+   "title": {
+    "en": "FastSAR: Open-Source SAR Image Formation on CPUs, GPUs, and TPUs, and a Matched Comparison of Algorithms, Precisions, and Processors",
+    "zh": "FastSAR: Open-Source SAR Image Formation on CPUs, GPUs, and TPUs, and a Matched Comparison of Algorithms, Precisions, and Processors"
+   },
+   "url": "https://arxiv.org/abs/2610.33932v2"
+  }
+ ],
+ "section_notes": {
+  "devices": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week"
+  },
+  "analog": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "digital": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week"
+  },
+  "algorithms": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "software": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "companies": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week"
+  },
+  "policy": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week"
+  }
+ }
+}
