@@ -1,0 +1,475 @@
+{
+ "schema_version": "thermalfrontier.weekly.v1",
+ "date": "2026-11-02",
+ "kind": "weekly",
+ "window_start": "2026-10-26T08:30:00+08:00",
+ "cutoff_at": "2026-11-02T08:30:00+08:00",
+ "headline": {
+  "zh": "ThermalFrontier 周报：算法与热成像软件工具",
+  "en": "ThermalFrontier weekly: algorithms and thermal software tools"
+ },
+ "intro": {
+  "zh": "本期从已核实材料中选取五条进展，覆盖多径参数估计、超低场 MRI 仿真、雷达检测器无标签评估，以及热建筑扫描与热帧目标检测的软件实现。",
+  "en": "This issue selects five verified developments covering multipath parameter estimation, ultra-low-field MRI simulation, label-free radar detector assessment, and software implementations for thermal building scans and thermal-frame object detection."
+ },
+ "takeaway": {
+  "zh": "本周证据集中在算法方法与热成像软件实现，强调模型、工具与加速器快照的可复现细节。",
+  "en": "This week's evidence centers on algorithm methods and thermal software implementations, with reproducible details of models, tools and accelerator snapshots."
+ },
+ "closing": {
+  "zh": "本期证据集中在算法方法与热成像软件实现，强调可复现的模型、工具与加速器快照。",
+  "en": "This issue's evidence centers on algorithm methods and thermal software implementations, emphasizing reproducible model, tool and accelerator snapshots."
+ },
+ "stories": [
+  {
+   "id": "scft-multipath",
+   "event_key": "scft-multipath-2026-11",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-11-01",
+   "title": {
+    "zh": "SCFT 联合估计多径参数并用于毫米波定位",
+    "en": "SCFT jointly estimates multipath parameters for mmWave positioning"
+   },
+   "summary": {
+    "zh": "该工作提出 Spectral-Convolutional Factorized Transformer（SCFT），从含噪复信道估计和物理波束对描述中联合检测并分类视距与非视距路径，估计时延、到达角与离开角。",
+    "en": "The work proposes a Spectral-Convolutional Factorized Transformer (SCFT) to jointly detect and classify line-of-sight and non-line-of-sight paths from noisy complex channel estimates and physical beam-pair descriptors, and to estimate delays, angles of arrival and angles of departure."
+   },
+   "analysis": {
+    "zh": "论文针对毫米波信道估计中多径参数未被显式恢复的问题，提出 SCFT：用局部谱卷积、置换等变波束集注意力与查询式 Transformer 解码器，从含噪复信道估计和物理波束对描述中检测并分类视距与非视距路径，并估计观测时延、到达角与离开角。真实射线追踪数据实验显示，SCFT 相比 ResNet 将 GOSPA 误差降低 13.4%；在独立快照定位和无线 SLAM 中，位置 RMSE 分别降低 18.5% 和 65.0%。研究将时延、AoA、AoD 作为下游定位与无线电 SLAM 的几何信息。仅摘要覆盖，全文未存档。",
+    "en": "The paper addresses multipath parameters not explicitly recovered in mmWave channel estimation. SCFT combines local spectral convolution, permutation-equivariant beam-set attention and a query-based Transformer decoder to detect and classify line-of-sight and non-line-of-sight paths from noisy complex channel estimates and beam-pair descriptors, and to estimate delays, angles of arrival and angles of departure. On realistic ray-tracing data, SCFT reduces GOSPA error by 13.4% versus ResNet; in independent snapshot positioning and radio SLAM, position RMSE falls by 18.5% and 65.0%, respectively. Delay, AoA and AoD serve as geometric information for downstream positioning and radio SLAM. abstract coverage; full text not on file."
+   },
+   "source_ids": [
+    "news-b8e300240571a08361f24aea"
+   ],
+   "highlight": true,
+   "metric": {
+    "value": "13.4%",
+    "label": {
+     "zh": "相比 ResNet 的 GOSPA 误差降幅",
+     "en": "GOSPA error reduction vs ResNet"
+    },
+    "note": {
+     "zh": "基于真实射线追踪数据；摘要范围。",
+     "en": "On realistic ray-tracing data; abstract scope."
+    }
+   }
+  },
+  {
+   "id": "openulf-toolkit",
+   "event_key": "openulf-toolkit-2026-11",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-11-01",
+   "title": {
+    "zh": "OpenULF 开源仿真工具包支持超低场 MRI 数据驱动重建",
+    "en": "OpenULF open-source toolkit supports data-driven ultra-low-field MRI reconstruction"
+   },
+   "summary": {
+    "zh": "OpenULF 是模块化开源仿真工具包，可生成配对训练数据并支持端到端机器学习重建，集成经 Bloch 方程验证的物理模拟器、校准的 SQUID 与线圈接收器模型、重建网络和自动设计空间探索引擎。",
+    "en": "OpenULF is a modular open-source simulation toolkit that generates paired training data and supports end-to-end machine-learning reconstruction, integrating a Bloch-equation-validated physics simulator, calibrated SQUID and coil receiver models, reconstruction networks and an automated design-space exploration engine."
+   },
+   "analysis": {
+    "zh": "论文指出，超低场 MRI 在低于 10 mT 的场强下运行；SQUID 传感器灵敏度高但需低温冷却，经典感应线圈成本低且室温工作但信号较弱，常规物理成像下两者都受低信噪比限制。OpenULF 用接收器抽象基类、解耦物理与学习的类型化 HDF5 契约和可恢复扫描引擎，使传感器、模型与数据集可独立替换。作者用 OpenULF 在四个解剖数据集上训练 774 个模型并开展三次设计空间探索，识别出约 450 μT 的 SQUID 到线圈交叉点，并说明传感器硬件与 ML 模型容量可在系统设计中权衡。仅摘要覆盖，全文未存档。",
+    "en": "The paper states that ultra-low-field MRI operates below 10 mT; SQUID sensors provide high sensitivity but need cryogenic cooling, classical induction coils are inexpensive and room-temperature but produce weaker signals, and both suffer from low SNR under conventional physics-based imaging. OpenULF uses a receiver abstract base class, a typed HDF5 contract that decouples physics from learning, and a resumable sweep engine so sensors, models and datasets are independently substitutable. Using OpenULF, the authors train 774 models across four anatomical datasets and run three design-space explorations; they identify a SQUID-to-coil crossover near 450 μT and state that sensor hardware and ML model capacity can be traded off during system design. abstract coverage; full text not on file."
+   },
+   "source_ids": [
+    "news-076d23468e6c6360660fc0f3"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "pot-tpot-radar",
+   "event_key": "pot-tpot-radar-2026-11",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-11-01",
+   "title": {
+    "zh": "POT/TPOT 无标签评估雷达深度学习检测器性能",
+    "en": "POT/TPOT estimate radar deep-learning detector performance without labels"
+   },
+   "summary": {
+    "zh": "论文研究部署中深度学习雷达目标检测器的无标签性能估计，指出基于置信度的估计器在分布偏移下会高估性能，并提出概率最优传输 POT 与阈值化 TPOT。",
+    "en": "The paper studies label-free performance estimation for deployed deep-learning radar target detectors, shows that confidence-based estimators overestimate performance under distribution shift, and proposes probabilistic optimal transport (POT) and thresholded POT (TPOT)."
+   },
+   "analysis": {
+    "zh": "论文指出，在时变环境中杂波特性变化会使回波分布偏离训练数据，从而降低检测器可靠性；部署时通常没有雷达回波的真实标签。基于置信度的估计器未考虑检测器诱导伪标签分布与真实标签分布之间的差异，因此在分布偏移下倾向于高估检测性能。POT 通过计算检测器在无标签部署回波上的输出概率分布与训练数据标签分布之间的 Wasserstein 距离来评估性能；TPOT 进一步抑制异常传输成本的影响以提高估计稳健性。在公开实测雷达数据集上，POT 与 TPOT 在多种数据分布偏移程度的部署场景中持续优于代表性无标签基线。仅摘要覆盖，全文未存档。",
+    "en": "The paper states that in time-varying environments, changes in clutter characteristics can make echo distributions deviate from training data and degrade detector reliability, while ground-truth labels for radar echoes are typically unavailable during deployment. Confidence-based estimators fail to account for the discrepancy between the detector-induced pseudo-label distribution and the true label distribution, so they tend to overestimate detection performance under distribution shift. POT assesses performance by computing the Wasserstein distance between the detector's output probability distribution on unlabeled deployment echoes and the training-data label distribution; TPOT further suppresses the influence of anomalous transport costs to improve estimation robustness. On a publicly measured radar dataset, POT and TPOT consistently outperform representative label-free baselines across deployment scenarios with varying degrees of data distribution shift. abstract coverage; full text not on file."
+   },
+   "source_ids": [
+    "news-f2c6d9afa669aa85c8090a2e"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "heatsplat-thermal-gaussian",
+   "event_key": "heatsplat-thermal-gaussian-2026-11",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-11-01",
+   "title": {
+    "zh": "Heatsplat 用高斯泼溅生成三维热建筑扫描并定位热泄漏",
+    "en": "Heatsplat uses Gaussian splatting for 3D thermal building scans and heat-leak ranking"
+   },
+   "summary": {
+    "zh": "Heatsplat 面向三维热建筑扫描，使用高斯泼溅寻找热泄漏、对其排序、定价并在可环绕的浏览器视图中解释。",
+    "en": "Heatsplat targets 3D thermal building scans with Gaussian splatting, finding heat leaks, ranking them, pricing them and explaining them in an orbitable browser view."
+   },
+   "analysis": {
+    "zh": "项目流程用 uv sync --all-extras 安装 Python 依赖，运行 heatsplat.cli synth --scene demo-house 构建合成演示场景并检测泄漏，再在 8000 端口启动 API、在 5173 端口启动查看器。检测阈值可通过 analyze --scene demo-house --min-delta 2.5 重跑。真实采集导入由 ingest 接收 PLY splat、COLMAP 稀疏文本和热像目录，--scale 表示每重建单位的米数，--camera-height 表示手机高度；没有 GPU 时可用 points-to-splat 把 COLMAP 稀疏点转为表面对齐圆盘高斯，但稀疏点云只支持粗异常。ThermoScenes 脚本可把带 COLMAP 位姿的 RGB 与热像照片文件夹转成 heatsplat 场景。",
+    "en": "The demo flow installs Python dependencies with uv sync --all-extras, runs heatsplat.cli synth --scene demo-house to build a synthetic demo scene and detect leaks, then serves the API on port 8000 and the viewer on port 5173. Detection can be rerun with analyze --scene demo-house --min-delta 2.5. Ingest accepts a PLY splat, COLMAP sparse text and a thermal directory, with --scale as metres per reconstruction unit and --camera-height as phone height; without a GPU, points-to-splat converts COLMAP sparse points to surface-aligned disk Gaussians, but sparse clouds support only coarse anomalies. ThermoScenes scripts convert RGB and thermal photo folders with COLMAP poses into heatsplat scenes."
+   },
+   "source_ids": [
+    "news-1f4769595a6122fd16ec3015"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "csnn-fpga-thermal",
+   "event_key": "csnn-fpga-thermal-2026-11",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-11-01",
+   "title": {
+    "zh": "CSNN FPGA 加速器面向 128×128 热帧目标检测",
+    "en": "CSNN FPGA accelerator targets 128×128 thermal-frame object detection"
+   },
+   "summary": {
+    "zh": "项目给出量化感知卷积脉冲神经网络与资源共享 SystemVerilog 加速器，目标器件为 Xilinx Zynq-7020 PYNQ-Z2；当前 PL 设计接收 128×128、8 位热帧并输出 64 位 AXI4-Stream FPN 特征图。",
+    "en": "The project provides a quantization-aware convolutional spiking neural network and a resource-shared SystemVerilog accelerator targeting the Xilinx Zynq-7020 PYNQ-Z2; the current PL design accepts 128×128 8-bit thermal frames and outputs a 64-bit AXI4-Stream FPN feature map."
+   },
+   "analysis": {
+    "zh": "项目快照显示，PL 处理延迟为 7.076 ms（100 MHz 下 707,600 个周期），PL 处理速率约 141.3 帧/秒；该速率是 PL 处理间隔的倒数，不含 PL 后检测与主机/PS 开销。加速器使用 INT4 脉冲卷积权重、INT8 stem 权重、BNTT/LIF 处理、共享时分脉冲主干和片上 BRAM/LUTRAM 缓冲；网络为四时间步脉冲 stem、共享七操作脉冲主干、FPN neck 与时间读出。训练源码中模型有 901,694 个参数；在 770 帧评估快照上，路由位精确模型结果为 86.61% mAP@50 和 55.17% mAP@50:95。Vivado 利用率为 46,094 LUT（86.6%）、135.5 BRAM tile（96.8%）、173 DSP（78.6%）；100 MHz 约束满足，报告中建立时间裕量为 +0.045 ns。",
+    "en": "The project snapshot lists 7.076 ms PL processing latency (707,600 cycles at 100 MHz) and about 141.3 frames/s; that rate is the reciprocal of the PL processing interval and excludes post-PL detection and host/PS overhead. The accelerator uses INT4 spiking-convolution weights, INT8 stem weights, BNTT/LIF processing, a shared time-multiplexed spiking backbone and on-chip BRAM/LUTRAM buffers; the network has a four-timestep spiking stem, shared seven-operation spiking backbone, FPN neck and temporal readout. The training source has 901,694 model parameters; on the 770-frame evaluation snapshot, the routed bit-exact model result is 86.61% mAP@50 and 55.17% mAP@50:95. Vivado utilization is 46,094 LUTs (86.6%), 135.5 BRAM tiles (96.8%) and 173 DSPs (78.6%); the 100 MHz constraint is met with +0.045 ns setup slack."
+   },
+   "source_ids": [
+    "news-cd87e71c4327a55a8d23c948"
+   ],
+   "highlight": true,
+   "metric": {
+    "value": "7.076 ms",
+    "label": {
+     "zh": "PL 处理延迟",
+     "en": "PL processing latency"
+    },
+    "note": {
+     "zh": "100 MHz 时钟；所提供顶层时序记录；全文范围。",
+     "en": "100 MHz clock; supplied top-level timing record; full-text scope."
+    }
+   }
+  }
+ ],
+ "products": [],
+ "sources": [
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-raytron-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-raytron-news",
+    "zh": "睿创微纳 · 官方新闻"
+   },
+   "url": "https://www.raytrontek.com/ext/ajax_news.jsp?flag=newsList&nowPage=1&channelId=426"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-dali-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-dali-news",
+    "zh": "大立科技 · 公司新闻"
+   },
+   "url": "https://www.dali-tech.com/about/news/5"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-drs-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-drs-news",
+    "zh": "Leonardo DRS · SEC 公告"
+   },
+   "url": "https://data.sec.gov/submissions/CIK0001833756.json"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-scd-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-scd-news",
+    "zh": "SCD · 官方新闻"
+   },
+   "url": "https://www.scd-infrared.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-lynred-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-lynred-news",
+    "zh": "Lynred · 新闻"
+   },
+   "url": "https://www.lynred.com/news"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-st-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-st-news",
+    "zh": "STMicroelectronics · 新闻中心"
+   },
+   "url": "https://newsroom.st.com/"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-ams-osram-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-ams-osram-news",
+    "zh": "ams OSRAM · 新闻稿"
+   },
+   "url": "https://ams-osram.com/news/press-releases"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-ti-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-ti-news",
+    "zh": "Texas Instruments · 新闻中心"
+   },
+   "url": "https://www.ti.com/about-ti/newsroom.html"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-emberion-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-emberion-news",
+    "zh": "Emberion · 官方新闻"
+   },
+   "url": "https://www.emberion.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-attollo-news",
+   "published_at": null,
+   "title": {
+    "en": "weekly-attollo-news",
+    "zh": "Attollo · 公司新闻"
+   },
+   "url": "https://attolloengineering.com/category/company-news/feed/"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-research",
+   "published_at": null,
+   "title": {
+    "en": "weekly-research",
+    "zh": "arXiv · 红外与读出电路相关研究"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-map-research",
+   "published_at": null,
+   "title": {
+    "en": "weekly-map-research",
+    "zh": "技术地图 · 近30日研究与修订"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-github-fusion",
+   "published_at": null,
+   "title": {
+    "en": "weekly-github-fusion",
+    "zh": "GitHub · 图像融合项目"
+   },
+   "url": "https://github.com/topics/image-fusion"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-github-thermal",
+   "published_at": null,
+   "title": {
+    "en": "weekly-github-thermal",
+    "zh": "GitHub · 热成像项目"
+   },
+   "url": "https://github.com/topics/thermal-imaging"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:23Z",
+   "id": "scan-weekly-github-superres",
+   "published_at": null,
+   "title": {
+    "en": "weekly-github-superres",
+    "zh": "GitHub · 超分项目"
+   },
+   "url": "https://github.com/topics/super-resolution"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-e3d35fd993af4b9922da2bbd",
+   "published_at": "2026-11-01T19:43:22Z",
+   "title": {
+    "en": "Resampling-based batch reweighting for ComBat harmonization of MRI radiomic features in a multi-scanner glioma cohort",
+    "zh": "Resampling-based batch reweighting for ComBat harmonization of MRI radiomic features in a multi-scanner glioma cohort"
+   },
+   "url": "https://arxiv.org/abs/2611.02156v2"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-1f4769595a6122fd16ec3015",
+   "published_at": "2026-11-01T17:42:21Z",
+   "title": {
+    "en": "jonathan10george/heatsplat",
+    "zh": "jonathan10george/heatsplat"
+   },
+   "url": "https://github.com/jonathan10george/heatsplat"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-cd87e71c4327a55a8d23c948",
+   "published_at": "2026-11-01T15:13:00Z",
+   "title": {
+    "en": "Ishan-Chaudhari-06/conv-spiking-nn-object-detection-accelerator-fpga",
+    "zh": "Ishan-Chaudhari-06/conv-spiking-nn-object-detection-accelerator-fpga"
+   },
+   "url": "https://github.com/Ishan-Chaudhari-06/conv-spiking-nn-object-detection-accelerator-fpga"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-e9a2498d23a399b5c1a70dc0",
+   "published_at": "2026-11-01T14:51:53Z",
+   "title": {
+    "en": "AndreiGanin2910/Vseross-AI-2026-2stage-Top-1",
+    "zh": "AndreiGanin2910/Vseross-AI-2026-2stage-Top-1"
+   },
+   "url": "https://github.com/AndreiGanin2910/Vseross-AI-2026-2stage-Top-1"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-5065249c1d99234aa8c8bbe1",
+   "published_at": "2026-11-01T03:53:42Z",
+   "title": {
+    "en": "AI-Aided and AI-Oriented Integrated Sensing, Communication, and Computation: A Survey",
+    "zh": "AI-Aided and AI-Oriented Integrated Sensing, Communication, and Computation: A Survey"
+   },
+   "url": "https://arxiv.org/abs/2611.01521v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-076d23468e6c6360660fc0f3",
+   "published_at": "2026-11-01T03:43:16Z",
+   "title": {
+    "en": "OpenULF: A Modular Toolkit Enables Data-Driven Ultra-Low-Field MRI with both Classical and Quantum Sensors",
+    "zh": "OpenULF: A Modular Toolkit Enables Data-Driven Ultra-Low-Field MRI with both Classical and Quantum Sensors"
+   },
+   "url": "https://arxiv.org/abs/2611.01511v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-b8e300240571a08361f24aea",
+   "published_at": "2026-11-01T03:23:27Z",
+   "title": {
+    "en": "Spectral-Convolutional Factorized Transformer for Joint Multipath Parameter Estimation: Applications to mmWave Positioning and Radio SLAM",
+    "zh": "Spectral-Convolutional Factorized Transformer for Joint Multipath Parameter Estimation: Applications to mmWave Positioning and Radio SLAM"
+   },
+   "url": "https://arxiv.org/abs/2611.01491v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-30d2cbc5330fd23041252dc0",
+   "published_at": "2026-11-01T03:23:27Z",
+   "title": {
+    "en": "Spectral-Convolutional Factorized Transformer for Joint Multipath Parameter Estimation: Applications to mmWave Positioning and Radio SLAM",
+    "zh": "Spectral-Convolutional Factorized Transformer for Joint Multipath Parameter Estimation: Applications to mmWave Positioning and Radio SLAM"
+   },
+   "url": "https://arxiv.org/abs/2611.01491v2"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-27db0031fe52ae38210b5c5f",
+   "published_at": "2026-11-01T02:57:45Z",
+   "title": {
+    "en": "Joint Subcarrier and Power Allocation for Multi-User OFDM ISAC Systems",
+    "zh": "Joint Subcarrier and Power Allocation for Multi-User OFDM ISAC Systems"
+   },
+   "url": "https://arxiv.org/abs/2611.01470v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-f2c6d9afa669aa85c8090a2e",
+   "published_at": "2026-11-01T01:27:32Z",
+   "title": {
+    "en": "Label-Free Performance Estimation of Deep Learning Based Radar Detectors in Time-Varying Environments",
+    "zh": "Label-Free Performance Estimation of Deep Learning Based Radar Detectors in Time-Varying Environments"
+   },
+   "url": "https://arxiv.org/abs/2611.01407v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-cad8b161facdd7c149ffcef6",
+   "published_at": "2026-11-01T01:22:42Z",
+   "title": {
+    "en": "Leveraging high-performance head-only gradients to enable ~2-fold higher multiband acceleration in SMS-EPI and SMS-EPTI",
+    "zh": "Leveraging high-performance head-only gradients to enable ~2-fold higher multiband acceleration in SMS-EPI and SMS-EPTI"
+   },
+   "url": "https://arxiv.org/abs/2611.01405v1"
+  },
+  {
+   "checked_at": "2026-11-30T03:36:25Z",
+   "id": "news-8da53abe913ec217f9ef277c",
+   "published_at": "2026-11-01T00:42:48Z",
+   "title": {
+    "en": "Distributed Pinching-Antenna Architecture for Communication and Target Positioning",
+    "zh": "Distributed Pinching-Antenna Architecture for Communication and Target Positioning"
+   },
+   "url": "https://arxiv.org/abs/2611.01382v1"
+  }
+ ],
+ "section_notes": {
+  "devices": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week"
+  },
+  "analog": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week"
+  },
+  "digital": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week"
+  },
+  "algorithms": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "software": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "companies": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week"
+  },
+  "policy": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week"
+  }
+ }
+}

@@ -14,6 +14,13 @@
   "url": "weekly/2026-11-16.html"
  },
  {
+  "date": "2026-11-02",
+  "title_zh": "ThermalFrontier 周报：算法与热成像软件工具",
+  "title_en": "ThermalFrontier weekly: algorithms and thermal software tools",
+  "stories": 5,
+  "url": "weekly/2026-11-02.html"
+ },
+ {
   "date": "2026-10-26",
   "title_zh": "ThermalFrontier 周报：SAR 成像、MiLAC 波束成形、RFIC 建模、流媒体超分与 TI 票据",
   "title_en": "ThermalFrontier Weekly: SAR formation, MiLAC beamforming, RFIC modeling, streaming SR and TI notes",
