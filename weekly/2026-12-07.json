@@ -1,0 +1,483 @@
+{
+ "schema_version": "thermalfrontier.weekly.v1",
+ "date": "2026-12-07",
+ "kind": "weekly",
+ "window_start": "2026-11-30T07:30:00+08:00",
+ "cutoff_at": "2026-12-07T07:30:00+08:00",
+ "headline": {
+  "zh": "红外技术周报：融合工具、边缘审计与光子并购",
+  "en": "Infrared weekly: fusion tools, edge audit and photonics deals"
+ },
+ "intro": {
+  "zh": "本期聚焦多焦点图像融合、EO+IR 无人机检测的 INT8 审计、浏览器融合评分工具，以及两起光子和任务软件并购。",
+  "en": "This issue focuses on multi-focus image fusion, an INT8 audit for EO+IR drone detection, a browser-based fusion scoring tool, and two acquisitions in photonics and mission software."
+ },
+ "takeaway": {
+  "zh": "本周证据集中在可复现的图像融合工具、边缘部署的量化审计，以及公司通过并购补充设计与软件能力。",
+  "en": "This week's evidence centers on reproducible image-fusion tooling, quantitative audits for edge deployment, and companies adding design and software capabilities through acquisitions."
+ },
+ "closing": {
+  "zh": "本期证据集中于图像融合的工程实现、边缘量化审计流程，以及并购对光引擎和任务软件能力的补充。",
+  "en": "This issue's evidence centers on engineering implementations of image fusion, edge quantization audit workflows, and acquisitions that add optical-engine and mission-software capabilities."
+ },
+ "stories": [
+  {
+   "id": "multi-focus-laplacian-fusion-repo",
+   "event_key": "multi-focus-laplacian-fusion-repo-2026-12",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-12-04",
+   "title": {
+    "zh": "拉普拉斯金字塔多焦点融合仓库发布示例与指标",
+    "en": "Laplacian-pyramid multi-focus fusion repository publishes examples and metrics"
+   },
+   "summary": {
+    "zh": "该仓库将同一场景中已配准、焦点不同的多张图像融合，并提供普通静物与纤维显微示例。",
+    "en": "The repository fuses multiple registered images of the same scene with different focus and provides still-life and fiber-microscopy examples."
+   },
+   "analysis": {
+    "zh": "仓库说明其基于拉普拉斯金字塔，将同一场景中已配准、焦点不同的两张或更多图像融合，以扩大结果图像的清晰范围。示例包含六张 1521×1141 的戒指照片，预处理后为 736×544；默认参数为 levels=4、gamma=2.0、sigma=2.0、ksize=5。普通照片与纤维显微图像两组示例均提供基线对比、金字塔可视化和实测指标。表中简单平均、未增强权重基线与增强和平滑权重融合在同一组配准输入上比较，空间频率分别为 7.9396、9.6465、9.4765，灰度信息熵分别为 5.1870、5.2118、5.1968 bit；仓库称这些指标只描述本组输出，不代表默认方法普遍最优。仓库以 MIT License 分发，主命令行要求输入预先配准；若某区域在所有输入中都失焦，仓库说明不能保证恢复其缺失细节。",
+    "en": "The repository uses a Laplacian pyramid to fuse two or more registered images of one scene with different focus, enlarging the sharp range. Its six 1521×1141 ring photos are preprocessed to 736×544; defaults are levels=4, gamma=2.0, sigma=2.0, ksize=5. Still-life and fiber-microscopy examples provide baseline comparisons, pyramid visualizations and metrics. On the same registered inputs, simple average, an unenhanced baseline and enhanced-smoothed fusion report spatial frequency 7.9396, 9.6465, 9.4765 and entropy 5.1870, 5.2118, 5.1968 bit; these describe only this output set. It is MIT-licensed, requires pre-registered inputs, and says detail absent from every input is not guaranteed recoverable."
+   },
+   "source_ids": [
+    "news-35fcea4b2a6e000be2bf2b6b"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "eoir-int8-static-audit",
+   "event_key": "eoir-int8-static-audit-2026-12",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-12-03",
+   "title": {
+    "zh": "EO+IR 无人机检测审计比较静态 INT8 导出",
+    "en": "EO+IR drone-detection audit compares Static INT8 exports"
+   },
+   "summary": {
+    "zh": "该项目审计 EO+IR 无人机车辆检测模型的静态 INT8 转换，并报告门控融合与导出差异。",
+    "en": "The project audits Static INT8 conversion for an EO+IR drone vehicle detector and reports gated-fusion and export differences."
+   },
+   "analysis": {
+    "zh": "该项目以开源 YOLO26n 检测器（2.5M 参数）为起点，在 DroneVehicle 上训练三个紧凑模型，其中包括 2.81 MiB 的 8 位门控融合变体（增加 59K 参数）。审计使用 8,980 对航拍图像（159,616 辆地面车辆）；项目称门控融合在 5 种传感器状态下 FP32 平均准确率为 67.3%，离线重校准 8 位为 66.0%，并在全部 6 种状态下优于简单四通道对照。项目还称，两个有效的 8 位导出在干净 AP50 上可相差 45 个以上百分点（70.7% 对 25.4%），且热成像单模态对照在合成热洗出下降至 0.0%，但在完整干净/暗帧上仍领先。这些数字限定于该审计的模型、数据与传感器状态；项目称其以预注册淘汰标准在约 48 小时内离线完成并审计。",
+    "en": "From open-source YOLO26n (2.5M parameters), the project trained three compact DroneVehicle models, including a 2.81 MiB 8-bit gated-fusion variant (+59K). The audit uses 8,980 aerial pairs (159,616 ground vehicles); it reports 67.3% average FP32 accuracy across 5 sensor regimes and 66.0% offline-recalibrated 8-bit, beating the simple 4-channel control on all 6 regimes. Two valid 8-bit exports differ by 45+ clean-AP50 points (70.7% vs 25.4%); a thermal-only control falls to 0.0% under synthetic thermal washout but still leads on intact clean/dark frames. Figures are limited to this audit's models, data and regimes; it was done offline in about 48 hours under pre-registered kill criteria."
+   },
+   "source_ids": [
+    "news-72d04ed744eff83746018fcf"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "fusion-playground-browser",
+   "event_key": "fusion-playground-browser-2026-12",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-12-02",
+   "title": {
+    "zh": "浏览器图像融合工作台集成 36 项指标",
+    "en": "Browser image-fusion playground integrates 36 metrics"
+   },
+   "summary": {
+    "zh": "Fusion Playground 在浏览器内搭建融合流程，并用本地运行的 fusion-metrics 评分。",
+    "en": "Fusion Playground builds fusion pipelines in the browser and scores them with locally running fusion-metrics."
+   },
+   "analysis": {
+    "zh": "Fusion Playground 允许在浏览器中拖拽节点搭建图像融合流程，并用 fusion-metrics 评分；融合在 JavaScript 中运行，36 项指标通过 Pyodide 在 WebAssembly 中运行，均在本机完成。页面提供加权平均、最大值、拉普拉斯金字塔、Haar 小波、引导滤波和 PCA 权重六种方法节点，支持拖放自有图像或 URL，图像按 MATLAB rgb2gray 权重转灰度。指标节点在 Web Worker 中运行：8 项常用指标约 0.5 秒，全部 36 项亦可运行；首次加载会下载 Python、numpy、scipy 与 OpenCV，约 30 MB，之后由浏览器缓存。内置示例图像由代码绘制，不附带第三方或研究数据；改变参数时只重跑受影响部分。",
+    "en": "Fusion Playground lets users build image-fusion pipelines by dragging nodes in the browser and score them with fusion-metrics; fusion runs in JavaScript and all 36 metrics run locally through Pyodide in WebAssembly. It offers weighted average, maximum, Laplacian pyramid, Haar wavelet, guided filter and PCA-weight nodes, and converts dropped images or URLs to grayscale with MATLAB rgb2gray weights. The Metrics node runs in a Web Worker: 8 common metrics take about 0.5 s, and all 36 can run; first load downloads Python, numpy, scipy and OpenCV (~30 MB), then caches them. Built-in samples are code-drawn, with no third-party or research data; a parameter change reruns only the affected part."
+   },
+   "source_ids": [
+    "news-1f97e252e931796b2abd60c1"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "st-picadvanced-acquisition",
+   "event_key": "st-picadvanced-acquisition-2026-12",
+   "section": "analog",
+   "dimensions": [
+    "analog_ic"
+   ],
+   "event_date": "2026-12-03",
+   "title": {
+    "zh": "ST 拟收购 PICadvanced 扩展硅光设计能力",
+    "en": "ST to acquire PICadvanced, expanding silicon-photonics design capability"
+   },
+   "summary": {
+    "zh": "STMicroelectronics 签署协议收购 PICadvanced，交易预计在 2026 年底前完成。",
+    "en": "STMicroelectronics signed an agreement to acquire PICadvanced, with completion expected by end 2026."
+   },
+   "analysis": {
+    "zh": "STMicroelectronics 宣布已签署协议收购葡萄牙 PICadvanced，后者具备光子集成电路与电子集成电路设计、电光验证和开发服务能力。ST 称交易完成仍取决于惯常交割条件，预计在 2026 年底前完成。公司表示，此次收购扩展其光引擎工具箱，增加光学实验室、IP 设计原型与封装开发能力，并补充其在硅光、BiCMOS、先进封装及高量产制造方面的能力，面向可插拔光学、近封装光学与共封装光学。ST 还称此举增强其一站式光引擎解决方案地位，服务 AI 基础设施与数据中心连接。",
+    "en": "STMicroelectronics signed an agreement to acquire Portugal-based PICadvanced, which has photonic integrated circuit and electronic integrated circuit design, electro-optical validation and development-services expertise. Completion remains subject to customary closing conditions and is expected by end 2026, ST says. The deal expands its optical-engine toolbox with optical-laboratory, IP-design prototyping and packaging-development capabilities, complementing silicon photonics, BiCMOS, advanced packaging and high-volume manufacturing for pluggable, near-package and co-packaged optics. ST says this strengthens its one-stop optical-engine position for AI infrastructure and data-center connectivity."
+   },
+   "source_ids": [
+    "news-5b634e0ec63ba11a9dcef34e"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "drs-raft-acquisition",
+   "event_key": "drs-raft-acquisition-2026-11",
+   "section": "companies",
+   "dimensions": [
+    "companies"
+   ],
+   "event_date": "2026-11-30",
+   "title": {
+    "zh": "Leonardo DRS 完成收购 Raft",
+    "en": "Leonardo DRS completes acquisition of Raft"
+   },
+   "summary": {
+    "zh": "Leonardo DRS 完成对 Raft LLC 的收购，增加开放架构任务软件与 AI 能力。",
+    "en": "Leonardo DRS completed its acquisition of Raft LLC, adding open-architecture mission software and AI capabilities."
+   },
+   "analysis": {
+    "zh": "Leonardo DRS 宣布完成对 Raft LLC 的收购。Raft 成立于 2018 年，总部位于弗吉尼亚州麦克莱恩，为美国政府和国防客户开发开放架构任务软件，专注于多域数据融合与人工智能。DRS 称，Raft 的软件与 AI 能力可补充其先进传感、网络计算、部队防护、电力与推进及集成任务系统组合，并扩大其在美国空军与美国太空军的业务足迹。Raft 的能力旨在融合并流送从战术边缘到企业的数据；DRS 称客户正优先考虑互操作性、更快部署以及利用来自分布式传感器和平台不断增长的数据量。",
+    "en": "Leonardo DRS completed its acquisition of Raft LLC, founded in 2018 in McLean, Virginia; Raft develops open-architecture mission software for U.S. government and defense customers, focused on multi-domain data fusion and AI. DRS says Raft's software and AI complement its sensing, network computing, force protection, power and propulsion, and mission-systems portfolio, and expand its U.S. Air Force and Space Force footprint. Raft's capabilities are designed to fuse and stream data from tactical edge to enterprise; DRS says customers prioritize interoperability, faster fielding and use of growing data from distributed sensors and platforms."
+   },
+   "source_ids": [
+    "news-ee5cc47751d16278de1cc1fe"
+   ],
+   "highlight": false
+  }
+ ],
+ "products": [],
+ "sources": [
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-raytron-news",
+   "published_at": null,
+   "title": {
+    "zh": "睿创微纳 · 官方新闻",
+    "en": "weekly-raytron-news"
+   },
+   "url": "https://www.raytrontek.com/ext/ajax_news.jsp?flag=newsList&nowPage=1&channelId=426"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-guide-news",
+   "published_at": null,
+   "title": {
+    "zh": "高德红外 · 公司新闻",
+    "en": "weekly-guide-news"
+   },
+   "url": "https://www.guideir.cn/about-us/news/company-news"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-dali-news",
+   "published_at": null,
+   "title": {
+    "zh": "大立科技 · 公司新闻",
+    "en": "weekly-dali-news"
+   },
+   "url": "https://www.dali-tech.com/about/news/5"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-drs-news",
+   "published_at": null,
+   "title": {
+    "zh": "Leonardo DRS · SEC 公告",
+    "en": "weekly-drs-news"
+   },
+   "url": "https://data.sec.gov/submissions/CIK0001833756.json"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-scd-news",
+   "published_at": null,
+   "title": {
+    "zh": "SCD · 官方新闻",
+    "en": "weekly-scd-news"
+   },
+   "url": "https://www.scd-infrared.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-lynred-news",
+   "published_at": null,
+   "title": {
+    "zh": "Lynred · 新闻",
+    "en": "weekly-lynred-news"
+   },
+   "url": "https://www.lynred.com/news"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-hamamatsu-news",
+   "published_at": null,
+   "title": {
+    "zh": "Hamamatsu · 官方新闻",
+    "en": "weekly-hamamatsu-news"
+   },
+   "url": "https://www.hamamatsu.com/jp/en/news.html"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-st-news",
+   "published_at": null,
+   "title": {
+    "zh": "STMicroelectronics · 新闻中心",
+    "en": "weekly-st-news"
+   },
+   "url": "https://newsroom.st.com/"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-ams-osram-news",
+   "published_at": null,
+   "title": {
+    "zh": "ams OSRAM · 新闻稿",
+    "en": "weekly-ams-osram-news"
+   },
+   "url": "https://ams-osram.com/news/press-releases"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-ti-news",
+   "published_at": null,
+   "title": {
+    "zh": "Texas Instruments · 新闻中心",
+    "en": "weekly-ti-news"
+   },
+   "url": "https://www.ti.com/about-ti/newsroom.html"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-analog-devices-news",
+   "published_at": null,
+   "title": {
+    "zh": "Analog Devices · Analog Dialogue",
+    "en": "weekly-analog-devices-news"
+   },
+   "url": "https://www.analog.com/en/resources/analog-dialogue.html"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-onsemi-news",
+   "published_at": null,
+   "title": {
+    "zh": "onsemi · 新闻与媒体",
+    "en": "weekly-onsemi-news"
+   },
+   "url": "https://www.onsemi.com/company/news-media"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-emberion-news",
+   "published_at": null,
+   "title": {
+    "zh": "Emberion · 官方新闻",
+    "en": "weekly-emberion-news"
+   },
+   "url": "https://www.emberion.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-attollo-news",
+   "published_at": null,
+   "title": {
+    "zh": "Attollo · 公司新闻",
+    "en": "weekly-attollo-news"
+   },
+   "url": "https://attolloengineering.com/category/company-news/feed/"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-research",
+   "published_at": null,
+   "title": {
+    "zh": "arXiv · 红外与读出电路相关研究",
+    "en": "weekly-research"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-github-fusion",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 图像融合项目",
+    "en": "weekly-github-fusion"
+   },
+   "url": "https://github.com/topics/image-fusion"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-github-superres",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 超分项目",
+    "en": "weekly-github-superres"
+   },
+   "url": "https://github.com/topics/super-resolution"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-github-infrared",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 红外与热成像项目",
+    "en": "weekly-github-infrared"
+   },
+   "url": "https://github.com/topics/infrared"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-github-thermal",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 热成像项目",
+    "en": "weekly-github-thermal"
+   },
+   "url": "https://github.com/topics/thermal-imaging"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-flir-news",
+   "published_at": null,
+   "title": {
+    "zh": "Teledyne FLIR · 新闻中心",
+    "en": "weekly-flir-news"
+   },
+   "url": "https://www.flir.com/news-center/"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:27Z",
+   "id": "scan-weekly-bis-news",
+   "published_at": null,
+   "title": {
+    "zh": "美国 BIS · 出口管制公告",
+    "en": "weekly-bis-news"
+   },
+   "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau&conditions%5Bterm%5D=export+controls&conditions%5Btype%5D%5B%5D=RULE&order=newest"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:28Z",
+   "id": "news-9dc328a62a802ed7f4b7346f",
+   "published_at": "2026-12-06T23:15:22.698332Z",
+   "title": {
+    "zh": "如何报告疑虑或事件",
+    "en": "How to Report a Concern or Incident"
+   },
+   "url": "https://www.onsemi.com/company/ethics-and-compliance/how-to-report-a-concern-or-incident"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:28Z",
+   "id": "news-35fcea4b2a6e000be2bf2b6b",
+   "published_at": "2026-12-04T16:40:42Z",
+   "title": {
+    "zh": "03jsc/multi-focus-image-fusion",
+    "en": "03jsc/multi-focus-image-fusion"
+   },
+   "url": "https://github.com/03jsc/multi-focus-image-fusion"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:28Z",
+   "id": "news-72d04ed744eff83746018fcf",
+   "published_at": "2026-12-03T14:41:39Z",
+   "title": {
+    "zh": "FrenchToken/eoir-int8-edge-audit",
+    "en": "FrenchToken/eoir-int8-edge-audit"
+   },
+   "url": "https://github.com/FrenchToken/eoir-int8-edge-audit"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:28Z",
+   "id": "news-5b634e0ec63ba11a9dcef34e",
+   "published_at": "2026-12-03T07:01:09Z",
+   "title": {
+    "zh": "STMicroelectronics 拟收购 PICadvanced 扩展硅光子设计与开发能力",
+    "en": "STMicroelectronics to expand silicon-photonics design and development capabilities with the acquisition of PICadvanced"
+   },
+   "url": "https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced-2026-c3429.html"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:28Z",
+   "id": "news-1f97e252e931796b2abd60c1",
+   "published_at": "2026-12-02T07:43:29Z",
+   "title": {
+    "zh": "VuVietAnh2309/fusion-playground",
+    "en": "VuVietAnh2309/fusion-playground"
+   },
+   "url": "https://github.com/VuVietAnh2309/fusion-playground"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:28Z",
+   "id": "news-805dd3233fae08b542a72e89",
+   "published_at": "2026-12-01T23:15:33.354938Z",
+   "title": {
+    "zh": "已获在轨实战验证！高德红外多项尖端科技亮相第四届国际商业航天遥感卫星应用大会",
+    "en": "Guide Infrared showcases multiple advanced technologies at the 4th International Commercial Space Remote Sensing Satellite Application Conference, with on-orbit validation"
+   },
+   "url": "https://www.guideir.cn/about-us/news/company-news/data_2100.html"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:28Z",
+   "id": "news-fc27cbcbc224dfc52e1bd21e",
+   "published_at": "2026-12-01T23:15:31.294003Z",
+   "title": {
+    "zh": "北京光博会 | 从核心器件到系统方案，高德红外以全产业链赋能多元应用场景",
+    "en": "Beijing Photonics Expo: Guide Infrared presents full-industry-chain solutions from core devices to systems"
+   },
+   "url": "https://www.guideir.cn/about-us/news/company-news/data_2143.html"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:28Z",
+   "id": "news-66c0b3e4b86583b40f23f139",
+   "published_at": "2026-12-01T16:10:59Z",
+   "title": {
+    "zh": "marcoacarvalho/ceiling_fan_infrared",
+    "en": "marcoacarvalho/ceiling_fan_infrared"
+   },
+   "url": "https://github.com/marcoacarvalho/ceiling_fan_infrared"
+  },
+  {
+   "checked_at": "2026-12-07T03:55:28Z",
+   "id": "news-ee5cc47751d16278de1cc1fe",
+   "published_at": "2026-11-30",
+   "title": {
+    "zh": "Leonardo DRS 完成对 Raft 的收购，扩展任务软件与 AI 赋能能力",
+    "en": "Leonardo DRS Completes Acquisition of Raft, Expanding Mission Software and AI-Enabled Capabilities"
+   },
+   "url": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000046/exhibit991-raftclosing.htm"
+  }
+ ],
+ "section_notes": {
+  "devices": {
+   "zh": "本周该栏目经审阅的材料未达到核实门槛。",
+   "en": "The reviewed materials did not meet the grounding bar for this section this week."
+  },
+  "analog": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "digital": {
+   "zh": "本周该栏目经审阅的材料未达到核实门槛。",
+   "en": "The reviewed materials did not meet the grounding bar for this section this week."
+  },
+  "algorithms": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "software": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "companies": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects the verified items above."
+  },
+  "policy": {
+   "zh": "本周该栏目经审阅的材料未达到核实门槛。",
+   "en": "The reviewed materials did not meet the grounding bar for this section this week."
+  }
+ }
+}

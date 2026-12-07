@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-07",
+  "title_zh": "红外技术周报：融合工具、边缘审计与光子并购",
+  "title_en": "Infrared weekly: fusion tools, edge audit and photonics deals",
+  "stories": 5,
+  "url": "weekly/2026-12-07.html"
+ },
+ {
   "date": "2026-11-30",
   "title_zh": "ThermalFrontier 周报：开源热像工具与 VL53LB 发布",
   "title_en": "ThermalFrontier Weekly: Open thermal tools and VL53LB",
