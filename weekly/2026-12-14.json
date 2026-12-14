@@ -1,0 +1,419 @@
+{
+ "schema_version": "thermalfrontier.weekly.v1",
+ "date": "2026-12-14",
+ "kind": "weekly",
+ "window_start": "2026-12-07T07:30:00+08:00",
+ "cutoff_at": "2026-12-14T07:30:00+08:00",
+ "headline": {
+  "zh": "红外演示、融合工具与叙利亚出口规则",
+  "en": "Infrared demos, fusion tooling and Syria export rules"
+ },
+ "intro": {
+  "zh": "本期收录四项已核实内容：一项红外演示清单、两个关于图像融合评估与写作的开源仓库，以及一项出口管制规则调整。",
+  "en": "This issue includes four verified items: one infrared demonstration listing, two open-source repositories for image-fusion evaluation and writing, and one export-control rule change."
+ },
+ "takeaway": {
+  "zh": "本期内容涵盖演示清单、开源仓库与监管调整。",
+  "en": "The issue covers demonstration listings, open-source repositories and a regulatory change."
+ },
+ "closing": {
+  "zh": "本期聚焦一项红外演示清单、两个关于图像融合评估与写作的开源仓库，以及一项美国出口管制规则调整。",
+  "en": "This issue centers on an infrared demonstration listing, two open-source repositories for image-fusion evaluation and writing, and a U.S. export-control rule change."
+ },
+ "stories": [
+  {
+   "id": "lynred-eurosatory-2026-demos",
+   "event_key": "lynred-eurosatory-2026-demos",
+   "section": "devices",
+   "dimensions": [
+    "detectors_roic"
+   ],
+   "event_date": "2026-12-10",
+   "title": {
+    "zh": "Lynred 公布 Eurosatory 2026 演示清单",
+    "en": "Lynred lists Eurosatory 2026 demonstrations"
+   },
+   "summary": {
+    "zh": "Lynred 的 Eurosatory 2026 Highlights 页面列出展位 5A-C155 的三类现场演示及对应产品名称。",
+    "en": "Lynred's Eurosatory 2026 Highlights page lists three live-demo categories and product names at booth 5A-C155."
+   },
+   "analysis": {
+    "zh": "Lynred 的 Eurosatory 2026 Highlights 页面称，展位 5A-C155 的现场演示分为三类：无人系统与无人机类别列出 GALATEA MW SL、ATI320、ATI640；陆地与海上类别列出 DRACO MW SL 和 New Imaging Technologies 解决方案；手持与便携类别列出 EYESENTIAL、YOCTO1024、GALATEA HHTI。页面还列出整周采访安排、Stanislas Clicquot 制作的展位导览，并称 Pierre Jenouvrier 介绍 MWIR T2SL 产品线，Eric Mallet 介绍面向无人机等机载系统的探测器和非制冷红外模块。仅摘要覆盖，全文未存档。",
+    "en": "Lynred's Eurosatory 2026 Highlights page says live demos at booth 5A-C155 are grouped into three categories: Unmanned Systems & Drones lists GALATEA MW SL, ATI320 and ATI640; Land & Sea lists DRACO MW SL and New Imaging Technologies solutions; Hand-Held & Portable lists EYESENTIAL, YOCTO1024 and GALATEA HHTI. The page also lists interviews throughout the week, a booth tour by Stanislas Clicquot, and says Pierre Jenouvrier introduces the MWIR T2SL product line while Eric Mallet presents detectors and uncooled infrared modules for airborne systems such as drones. abstract coverage; full text not on file."
+   },
+   "source_ids": [
+    "news-fdc29e44da61a8716b0d9dd8"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "segmentation-audit-tool",
+   "event_key": "segmentation-audit-repo-2026",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-12-12",
+   "title": {
+    "zh": "segmentation-audit 提供分割评估报告",
+    "en": "segmentation-audit provides segmentation evaluation reports"
+   },
+   "summary": {
+    "zh": "该仓库在 CPU 上生成逐图像与汇总分割指标，并保留协议和输入哈希记录。",
+    "en": "The repository produces per-image and pooled segmentation metrics on CPU and keeps protocol and input-hash records."
+   },
+   "analysis": {
+    "zh": "仓库 shengmaoque-commits/segmentation-audit 提供逐图像混淆矩阵与指标、汇总数据集摘要和协议文件；它在 CPU 上用 NumPy 与 Pillow 运行，不需要模型、训练框架或 GPU。安装来自仓库而非 PyPI。其合成示例产生 mIoU 0.4、前景 mIoU 0.8、PA 0.8，并在删除临时掩膜后保留数值报告。输出包括 per_image.jsonl、per_image.csv、由混淆矩阵求和得到的 summary.json、protocol.json，以及含 SHA-256 哈希的 manifest.json；该工具从不删除或修改输入掩膜，也不生成预测图像或可视化预览。",
+    "en": "The repository shengmaoque-commits/segmentation-audit provides per-image confusion matrices and metrics, a pooled dataset summary and a protocol file; it runs on CPU with NumPy and Pillow and needs no model, training framework or GPU. Installation is from the repository, not PyPI. Its synthetic example produces mIoU 0.4, foreground mIoU 0.8 and PA 0.8, and leaves a numerical report after removing temporary masks. Outputs include per_image.jsonl, per_image.csv, summary.json from the sum of confusion matrices, protocol.json and manifest.json with SHA-256 hashes; the tool never deletes or modifies input masks and creates no prediction images or visualization previews."
+   },
+   "metric": {
+    "value": "0.4; 0.8; 0.8",
+    "label": {
+     "zh": "合成示例 mIoU、前景 mIoU、PA",
+     "en": "Synthetic demo mIoU, foreground mIoU, PA"
+    },
+    "note": {
+     "zh": "仓库合成示例；数值为分数而非百分比。",
+     "en": "Synthetic demo in the repository; values are fractions, not percentages."
+    }
+   },
+   "source_ids": [
+    "news-7505ca2215b649c7e5346a9d"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "paper-writing-spec-mmif",
+   "event_key": "paper-writing-spec-mmif-2026",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-12-07",
+   "title": {
+    "zh": "paper-writing-spec 给出多模态融合写作标准",
+    "en": "paper-writing-spec sets a multimodal fusion writing standard"
+   },
+   "summary": {
+    "zh": "该无依赖标准面向红外-可见光与医学多模态图像融合论文，规定结构、排版、措辞和交付检查。",
+    "en": "The dependency-free standard targets infrared-visible and medical multimodal image-fusion papers and fixes structure, typesetting, language and delivery checks."
+   },
+   "analysis": {
+    "zh": "仓库 Data-XiaoYu/paper-writing-spec 描述一套面向多模态图像融合论文、可由 LLM 代理执行且无依赖的写作标准。其范围覆盖红外-可见光以及医学 CT-MRI、PET-MRI、SPECT-MRI 图像对，文中称规则可迁移到其他模态对。该标准规定章节内容与顺序、符号排版、提交前应删除的措辞和交付检查。文件称它不是论文生成器、不是指标工具箱，也不是检测规避工具；它说明审稿人会要求哪些比较，而不是如何计算这些比较。",
+    "en": "The repository Data-XiaoYu/paper-writing-spec describes a dependency-free writing standard for multimodal image fusion papers that an LLM agent can execute. Its scope covers infrared-visible and medical CT-MRI, PET-MRI and SPECT-MRI pairs, and the text says the rules transfer to other modality pairs. It fixes section content and order, symbol typesetting, phrases to delete before submission, and delivery checks. The document says it is not a paper generator, not a metric toolbox and not a detection-evasion tool; it states it tells which comparisons a reviewer will demand, not how to compute them."
+   },
+   "source_ids": [
+    "news-043f137c00825a8ac201f08c"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "syria-export-control-rule",
+   "event_key": "syria-country-group-b-2026",
+   "section": "policy",
+   "dimensions": [
+    "standards_policy"
+   ],
+   "event_date": "2026-12-10",
+   "title": {
+    "zh": "美国放宽对叙利亚出口管制",
+    "en": "U.S. eases export controls on Syria"
+   },
+   "summary": {
+    "zh": "美国商务部最终规则将叙利亚移入 B 组，并调整 EAR99 物项许可与许可证例外。",
+    "en": "A U.S. Commerce Department final rule moves Syria to Country Group B and changes EAR99 licensing and license exceptions."
+   },
+   "analysis": {
+    "zh": "美国商务部最终规则放宽对叙利亚的出口管制，将叙利亚从 E 组和 D:5 组移出，并加入 B 组。规则称，EAR99 物项对叙利亚出口或再出口不需要许可证，除非因受限最终用户或最终用途等其他原因受到管制；与武器禁运相关的限制被取消；更多许可证例外变得可用。该规则建立在 2025 年 9 月 2 日最终规则之上，并跟随美国国务院于 2026 年 8 月 24 日发布豁免及取消叙利亚的恐怖主义国家赞助者认定。仅摘要覆盖，全文未存档。",
+    "en": "The Department of Commerce final rule eases export controls on Syria by removing it from Country Groups E and D:5 and adding it to Country Group B. It states that EAR99 items will not require a license for export or reexport to Syria unless controlled for another reason such as a restricted end user or end use; arms embargo-related restrictions are removed; and more license exceptions become available. The rule builds on the September 2, 2025 final rule and follows a State Department waiver and rescinding of Syria's state-sponsor-of-terrorism designation on August 24, 2026. abstract coverage; full text not on file."
+   },
+   "source_ids": [
+    "news-770bde5d966e6dd9261edf52"
+   ],
+   "highlight": false
+  }
+ ],
+ "products": [],
+ "sources": [
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-raytron-news",
+   "published_at": null,
+   "title": {
+    "zh": "睿创微纳 · 官方新闻",
+    "en": "weekly-raytron-news"
+   },
+   "url": "https://www.raytrontek.com/ext/ajax_news.jsp?flag=newsList&nowPage=1&channelId=426"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-guide-news",
+   "published_at": null,
+   "title": {
+    "zh": "高德红外 · 公司新闻",
+    "en": "weekly-guide-news"
+   },
+   "url": "https://www.guideir.cn/about-us/news/company-news"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-dali-news",
+   "published_at": null,
+   "title": {
+    "zh": "大立科技 · 公司新闻",
+    "en": "weekly-dali-news"
+   },
+   "url": "https://www.dali-tech.com/about/news/5"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-drs-news",
+   "published_at": null,
+   "title": {
+    "zh": "Leonardo DRS · SEC 公告",
+    "en": "weekly-drs-news"
+   },
+   "url": "https://data.sec.gov/submissions/CIK0001833756.json"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-scd-news",
+   "published_at": null,
+   "title": {
+    "zh": "SCD · 官方新闻",
+    "en": "weekly-scd-news"
+   },
+   "url": "https://www.scd-infrared.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-lynred-news",
+   "published_at": null,
+   "title": {
+    "zh": "Lynred · 新闻",
+    "en": "weekly-lynred-news"
+   },
+   "url": "https://www.lynred.com/news"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-hamamatsu-news",
+   "published_at": null,
+   "title": {
+    "zh": "Hamamatsu · 官方新闻",
+    "en": "weekly-hamamatsu-news"
+   },
+   "url": "https://www.hamamatsu.com/jp/en/news.html"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-st-news",
+   "published_at": null,
+   "title": {
+    "zh": "STMicroelectronics · 新闻中心",
+    "en": "weekly-st-news"
+   },
+   "url": "https://newsroom.st.com/"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-ams-osram-news",
+   "published_at": null,
+   "title": {
+    "zh": "ams OSRAM · 新闻稿",
+    "en": "weekly-ams-osram-news"
+   },
+   "url": "https://ams-osram.com/news/press-releases"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-ti-news",
+   "published_at": null,
+   "title": {
+    "zh": "Texas Instruments · 新闻中心",
+    "en": "weekly-ti-news"
+   },
+   "url": "https://www.ti.com/about-ti/newsroom.html"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-analog-devices-news",
+   "published_at": null,
+   "title": {
+    "zh": "Analog Devices · Analog Dialogue",
+    "en": "weekly-analog-devices-news"
+   },
+   "url": "https://www.analog.com/en/resources/analog-dialogue.html"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-onsemi-news",
+   "published_at": null,
+   "title": {
+    "zh": "onsemi · 新闻与媒体",
+    "en": "weekly-onsemi-news"
+   },
+   "url": "https://www.onsemi.com/company/news-media"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-emberion-news",
+   "published_at": null,
+   "title": {
+    "zh": "Emberion · 官方新闻",
+    "en": "weekly-emberion-news"
+   },
+   "url": "https://www.emberion.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-attollo-news",
+   "published_at": null,
+   "title": {
+    "zh": "Attollo · 公司新闻",
+    "en": "weekly-attollo-news"
+   },
+   "url": "https://attolloengineering.com/category/company-news/feed/"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-research",
+   "published_at": null,
+   "title": {
+    "zh": "arXiv · 红外与读出电路相关研究",
+    "en": "weekly-research"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-github-fusion",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 图像融合项目",
+    "en": "weekly-github-fusion"
+   },
+   "url": "https://github.com/topics/image-fusion"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-github-superres",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 超分项目",
+    "en": "weekly-github-superres"
+   },
+   "url": "https://github.com/topics/super-resolution"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-github-infrared",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 红外与热成像项目",
+    "en": "weekly-github-infrared"
+   },
+   "url": "https://github.com/topics/infrared"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-github-thermal",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 热成像项目",
+    "en": "weekly-github-thermal"
+   },
+   "url": "https://github.com/topics/thermal-imaging"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-flir-news",
+   "published_at": null,
+   "title": {
+    "zh": "Teledyne FLIR · 新闻中心",
+    "en": "weekly-flir-news"
+   },
+   "url": "https://www.flir.com/news-center/"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:24Z",
+   "id": "scan-weekly-bis-news",
+   "published_at": null,
+   "title": {
+    "zh": "美国 BIS · 出口管制公告",
+    "en": "weekly-bis-news"
+   },
+   "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau&conditions%5Bterm%5D=export+controls&conditions%5Btype%5D%5B%5D=RULE&order=newest"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:26Z",
+   "id": "news-7505ca2215b649c7e5346a9d",
+   "published_at": "2026-12-12T05:46:29Z",
+   "title": {
+    "zh": "shengmaoque-commits/segmentation-audit",
+    "en": "shengmaoque-commits/segmentation-audit"
+   },
+   "url": "https://github.com/shengmaoque-commits/segmentation-audit"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:26Z",
+   "id": "news-fdc29e44da61a8716b0d9dd8",
+   "published_at": "2026-12-10T23:15:32.927932Z",
+   "title": {
+    "zh": "Eurosatory 2026 Highlights",
+    "en": "Eurosatory 2026 Highlights"
+   },
+   "url": "https://www.lynred.com/news/eurosatory-2026-highlights"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:26Z",
+   "id": "news-770bde5d966e6dd9261edf52",
+   "published_at": "2026-12-10T05:00:00Z",
+   "title": {
+    "zh": "Revisions to Syria's Country Group Status Under the Export Administration Regulations",
+    "en": "Revisions to Syria's Country Group Status Under the Export Administration Regulations"
+   },
+   "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25027/revisions-to-syrias-country-group-status-under-the-export-administration-regulations"
+  },
+  {
+   "checked_at": "2026-12-14T04:13:26Z",
+   "id": "news-043f137c00825a8ac201f08c",
+   "published_at": "2026-12-07T12:16:52Z",
+   "title": {
+    "zh": "Data-XiaoYu/paper-writing-spec",
+    "en": "Data-XiaoYu/paper-writing-spec"
+   },
+   "url": "https://github.com/Data-XiaoYu/paper-writing-spec"
+  }
+ ],
+ "section_notes": {
+  "devices": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects only the verified items above."
+  },
+  "analog": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "digital": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "algorithms": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects only the verified items above."
+  },
+  "software": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects only the verified items above."
+  },
+  "companies": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  },
+  "policy": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This week this section collects only the verified items above."
+  }
+ }
+}
