@@ -1,0 +1,538 @@
+{
+ "schema_version": "thermalfrontier.weekly.v1",
+ "date": "2026-12-21",
+ "kind": "weekly",
+ "window_start": "2026-12-14T07:30:00+08:00",
+ "cutoff_at": "2026-12-21T07:30:00+08:00",
+ "headline": {
+  "zh": "ThermalFrontier 周报：LYNRED扩产、ST光子平台与融合评测",
+  "en": "ThermalFrontier Weekly: LYNRED expansion, ST photonics and fusion audit"
+ },
+ "intro": {
+  "zh": "本期聚焦LYNRED工业扩建、ST光学互连平台与AWS合作、onsemi认证清单、红外融合评测工具与实时热检测项目。",
+  "en": "This issue focuses on LYNRED’s industrial expansion, ST’s optical interconnect platform and AWS engagement, onsemi’s certifications list, an infrared fusion audit tool and a live thermal detection project."
+ },
+ "takeaway": {
+  "zh": "本期材料强调制造项目、供应协议、认证清单和公开工具的具体条件与限制。",
+  "en": "This issue’s materials center on manufacturing projects, supply agreements, certification lists and the stated conditions and limits of public tools."
+ },
+ "closing": {
+  "zh": "本期证据集中于红外器件扩产、光学互连供应链和公开软件工具的具体条件与限制。",
+  "en": "This issue’s evidence centers on infrared device expansion, optical interconnect supply chains and the stated conditions and limits of public software tools."
+ },
+ "stories": [
+  {
+   "id": "lynred-campus-2026",
+   "event_key": "lynred-campus-veurey-2026",
+   "section": "devices",
+   "dimensions": [
+    "detectors_roic"
+   ],
+   "event_date": "2026-12-20",
+   "title": {
+    "zh": "LYNRED推进Campus工业园项目",
+    "en": "LYNRED advances Campus industrial project"
+   },
+   "summary": {
+    "zh": "LYNRED介绍Campus项目：这项8500万欧元项目用于扩建并现代化其工业基地，目标满足前沿红外技术需求并强化法国工业与技术主权。",
+    "en": "LYNRED describes Campus, an 85 million euro project to extend and modernize its industrial site, aimed at meeting demand for cutting-edge infrared technologies and reinforcing French industrial and technological sovereignty."
+   },
+   "analysis": {
+    "zh": "LYNRED称，Campus是其自1986年成立以来为扩建并现代化工业基地而开展的最大项目；这项8500万欧元的项目旨在满足日益增长的前沿红外技术需求，并强化法国工业与技术主权。材料通过三段访谈呈现Campus项目的不同方面并介绍关键人物：首席执行官Xavier Caillouet谈Veurey-Voroize基地扩建计划，Campus项目总监Didier Laurent介绍现场参观，Jean-François Granone说明洁净室能源、冷水和热水生产的集中管理。仅摘要覆盖，全文未存档。",
+    "en": "LYNRED says Campus is its most ambitious project to extend and modernize its industrial site since 1986; the 85 million euro project aims to meet growing demand for cutting-edge infrared technologies and reinforce French industrial and technological sovereignty. The material presents three interviews on Campus dimensions and key people: CEO Xavier Caillouet on expansion plans for Veurey-Voroize, Campus Project Director Didier Laurent on a site tour, and Jean-François Granone on centralized energy management and cold and hot water production for cleanrooms. abstract coverage; full text not on file"
+   },
+   "source_ids": [
+    "news-e2b409b777306f4a2a01520f"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "st-lumiere-almae-2026",
+   "event_key": "st-lumiere-almae-2026",
+   "section": "analog",
+   "dimensions": [
+    "analog_ic"
+   ],
+   "event_date": "2026-12-16",
+   "title": {
+    "zh": "ST推出ST Lumiere光互连平台",
+    "en": "ST launches ST Lumiere optical interconnect platform"
+   },
+   "summary": {
+    "zh": "STMicroelectronics宣布推出ST Lumiere，并称该平台面向云光互连；推出依托与Almae Technologies的协议，引入研发人才、技术许可和现有制造产能。",
+    "en": "STMicroelectronics announced the launch of ST Lumiere for cloud optical interconnect; the launch is enabled by an agreement with Almae Technologies covering R&D talent, a technology license and existing manufacturing capacity."
+   },
+   "analysis": {
+    "zh": "STMicroelectronics宣布推出ST Lumiere，并称其为面向云光互连的业界最全面半导体技术平台。ST表示，该平台推出依托一项协议：从法国光子技术公司Almae Technologies引入专业研发人才、一项独家技术许可和现有制造产能，同时增加关键的磷化铟和激光技术。ST表示，ST Lumiere支持计算堆栈各层从铜互连向光互连过渡，并计划扩展完全位于欧洲的制造能力，以满足全球AI基础设施建设增长的需求。",
+    "en": "STMicroelectronics announced the launch of ST Lumiere, calling it the industry’s most comprehensive semiconductor technology platform for cloud optical interconnect. ST says the launch is enabled by an agreement to onboard specialist R&D talent, a sole technology license and existing manufacturing capacity from Almae Technologies, a France-based photonics company, adding critical indium phosphide and laser technology. ST says ST Lumiere supports the transition from copper to optical at every tier of the compute stack and that it plans to expand fully European-based manufacturing capabilities to meet growing demand for the global AI infrastructure buildout."
+   },
+   "source_ids": [
+    "news-5a63da04faba2d0b5747ab2c"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "onsemi-certifications-2026",
+   "event_key": "onsemi-certifications-list-2026",
+   "section": "digital",
+   "dimensions": [
+    "digital_ic"
+   ],
+   "event_date": "2026-12-19",
+   "title": {
+    "zh": "onsemi公布认证清单",
+    "en": "onsemi lists certifications"
+   },
+   "summary": {
+    "zh": "onsemi认证页面列出ISO 9001:2015、IATF 16949:2016、AS 9100 Rev. D、ISO 13485:2016、ISO 26262、MIL-PRF-38535 Category 1A、ISO/SAE 21434、TISAX Compliance和ITAR Registration等条目。",
+    "en": "onsemi’s certifications page lists entries including ISO 9001:2015, IATF 16949:2016, AS 9100 Rev. D, ISO 13485:2016, ISO 26262, MIL-PRF-38535 Category 1A, ISO/SAE 21434, TISAX Compliance and ITAR Registration."
+   },
+   "analysis": {
+    "zh": "onsemi的认证页面列出ISO 9001:2015、IATF 16949:2016、AS 9100 Rev. D、ISO 13485:2016、ISO 14001:2015、ISO 45001:2018、ESD ANSI S20.20:2021、C-TPAT、ISO 26262、MIL-PRF-38535 Category 1A、ISO/SAE 21434、ISO 27001:2022、TISAX Compliance和ITAR Registration。页面称，这一对质量和合规的承诺确保一系列服务和产品的可靠性与卓越表现。仅摘要覆盖，全文未存档。",
+    "en": "onsemi’s certifications page lists ISO 9001:2015, IATF 16949:2016, AS 9100 Rev. D, ISO 13485:2016, ISO 14001:2015, ISO 45001:2018, ESD ANSI S20.20:2021, C-TPAT, ISO 26262, MIL-PRF-38535 Category 1A, ISO/SAE 21434, ISO 27001:2022, TISAX Compliance and ITAR Registration. The page says this commitment to quality and compliance ensures reliability and excellence across a spectrum of services and products. abstract coverage; full text not on file"
+   },
+   "source_ids": [
+    "news-f276cf181c8466bfec8184ae"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "fusion-metric-audit-2026",
+   "event_key": "fusion-metric-audit-repo-2026",
+   "section": "algorithms",
+   "dimensions": [
+    "algorithms"
+   ],
+   "event_date": "2026-12-19",
+   "title": {
+    "zh": "fusion-metric-audit发布融合指标审计脚本",
+    "en": "fusion-metric-audit offers fusion metric audit scripts"
+   },
+   "summary": {
+    "zh": "fusion-metric-audit仓库提供本地比较红外—可见光融合方法的脚本，并明确说明MI对数底数、VIF求和与取平均等评估约定。",
+    "en": "The fusion-metric-audit repository provides scripts for local comparison of infrared–visible fusion methods and explicitly documents evaluation conventions such as MI log base and VIF summing versus averaging."
+   },
+   "analysis": {
+    "zh": "fusion-metric-audit提供脚本，用于在本地比较一种或多种红外—可见光融合方法，报告来源级数值、逐图像指标、匹配均值和明确的评估协议；它使用NumPy、SciPy和Pillow在CPU上运行，评测期间不需要模型权重或网络访问。它指出，两个脚本对同一融合结果分别报告MI 4.18和2.90；所附示例显示，4.17996 bits与2.89732 nats在不同对数底数下度量同一信息，并指出另一种约定会在脚本对两个来源分数求和而非取平均时使VIF加倍。演示在三个确定性合成场景上比较简单平均与逐像素最大，仓库称这些数字不预测真实世界模型排名。",
+    "en": "fusion-metric-audit provides scripts to compare one or more infrared–visible fusion methods locally, reporting source-level values, per-image metrics, matched means and an explicit evaluation protocol; it runs on CPU with NumPy, SciPy and Pillow and needs no model weights or network access during evaluation. It states two scripts score the same fusion results as MI 4.18 and 2.90; the included example shows 4.17996 bits and 2.89732 nats measure the same information under different log bases, and that a second convention doubles VIF when a script sums the two source scores instead of averaging them. The demo compares simple averaging and pixel-wise maximum on three deterministic synthetic scenes, and the repository says the numbers do not predict real-world model rankings."
+   },
+   "source_ids": [
+    "news-fcdbf8c3c3153248d570f4ca"
+   ],
+   "highlight": true
+  },
+  {
+   "id": "live-thermal-detection-2026",
+   "event_key": "live-thermal-detection-repo-2026",
+   "section": "software",
+   "dimensions": [
+    "software"
+   ],
+   "event_date": "2026-12-16",
+   "title": {
+    "zh": "Live Thermal Detection读取FLIR实时画面",
+    "en": "Live Thermal Detection reads live FLIR feed"
+   },
+   "summary": {
+    "zh": "Live Thermal Detection仓库读取实时FLIR画面，用YOLOv8查找物体、按亮度识别冷热区，并用OCR读取屏幕温度、为检测框标注估计温度。",
+    "en": "The Live Thermal Detection repository reads a live FLIR feed, uses YOLOv8 to find objects and brightness to identify hot or cold regions, and uses OCR to read on-screen temperatures and label boxes with estimated temperatures."
+   },
+   "analysis": {
+    "zh": "Live Thermal Detection仓库读取实时FLIR摄像头画面，使用YOLOv8查找物体，并按亮度识别热区或冷区，再用OCR读取屏幕上的温度，并为每个框标注估计温度。它要求Flir.py旁存在yolov8m.pt和一个包含tesseract.exe的tesseract/文件夹；二者均未包含在仓库中，摄像头索引为0。它可从源码运行，也可使用FLIR_Live_Detection.spec通过PyInstaller构建。仓库说明温度由像素亮度估计，并非读取摄像头辐射测量数据，且OCR区域固定为一种摄像头屏幕布局。",
+    "en": "The Live Thermal Detection repository reads a live FLIR camera feed, uses YOLOv8 to find objects and brightness to identify hot or cold regions, reads on-screen temperatures with OCR, and labels each box with an estimated temperature. It expects yolov8m.pt and a tesseract/ folder containing tesseract.exe beside Flir.py; neither is included, and the camera is index 0. It can run from source or be built with PyInstaller using FLIR_Live_Detection.spec. The repository says temperatures are estimated from pixel brightness, not read from the camera’s radiometric data, and OCR regions are fixed to one camera screen layout."
+   },
+   "source_ids": [
+    "news-807fec390b280ca7915262bf"
+   ],
+   "highlight": false
+  },
+  {
+   "id": "st-aws-laser-supply-2026",
+   "event_key": "st-aws-laser-supply-2026",
+   "section": "companies",
+   "dimensions": [
+    "supply_chain"
+   ],
+   "event_date": "2026-12-16",
+   "title": {
+    "zh": "ST与AWS扩大激光供应合作",
+    "en": "ST expands laser supply engagement with AWS"
+   },
+   "summary": {
+    "zh": "STMicroelectronics宣布与Amazon Web Services达成第二个多年期、数十亿美元商业合作，服务于AWS光互连技术平台，涵盖云光互连激光产品供应。",
+    "en": "STMicroelectronics announced a second multi-year, multi-billion USD commercial engagement with Amazon Web Services serving AWS’s optical interconnect technology platform and covering laser product supply for cloud optical interconnect."
+   },
+   "analysis": {
+    "zh": "STMicroelectronics宣布与Amazon Web Services达成第二个多年期、数十亿美元商业合作，服务于AWS的光互连技术平台，扩大双方战略合作。ST表示，该协议涵盖面向数据中心运营的云光互连激光产品，并将利用工艺研发、产品设计和大规模制造能力，为AI数据中心光互连开发并规模化供应磷化铟连续波激光产品。ST称自己是先进半导体技术和产品的战略供应商，AWS将这些技术和产品集成到其计算基础设施中。",
+    "en": "STMicroelectronics announced a second multi-year, multi-billion USD commercial engagement with Amazon Web Services serving AWS’s optical interconnect technology platform, expanding their strategic collaboration. ST says the agreement covers laser products designed for cloud optical interconnect for data center operations, and that it will leverage process R&D, product design and high-volume manufacturing to develop and supply at scale indium phosphide continuous-wave laser products for AI data centers’ optical interconnect. ST describes itself as a strategic supplier of advanced semiconductor technologies and products that AWS integrates into its compute infrastructure."
+   },
+   "source_ids": [
+    "news-dedcec7c7ced6bf2aa3f5636"
+   ],
+   "highlight": false
+  }
+ ],
+ "products": [],
+ "sources": [
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-raytron-news",
+   "published_at": null,
+   "title": {
+    "zh": "睿创微纳 · 官方新闻",
+    "en": "weekly-raytron-news"
+   },
+   "url": "https://www.raytrontek.com/ext/ajax_news.jsp?flag=newsList&nowPage=1&channelId=426"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-guide-news",
+   "published_at": null,
+   "title": {
+    "zh": "高德红外 · 公司新闻",
+    "en": "weekly-guide-news"
+   },
+   "url": "https://www.guideir.cn/about-us/news/company-news"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-dali-news",
+   "published_at": null,
+   "title": {
+    "zh": "大立科技 · 公司新闻",
+    "en": "weekly-dali-news"
+   },
+   "url": "https://www.dali-tech.com/about/news/5"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-drs-news",
+   "published_at": null,
+   "title": {
+    "zh": "Leonardo DRS · SEC 公告",
+    "en": "weekly-drs-news"
+   },
+   "url": "https://data.sec.gov/submissions/CIK0001833756.json"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-scd-news",
+   "published_at": null,
+   "title": {
+    "zh": "SCD · 官方新闻",
+    "en": "weekly-scd-news"
+   },
+   "url": "https://www.scd-infrared.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-lynred-news",
+   "published_at": null,
+   "title": {
+    "zh": "Lynred · 新闻",
+    "en": "weekly-lynred-news"
+   },
+   "url": "https://www.lynred.com/news"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-hamamatsu-news",
+   "published_at": null,
+   "title": {
+    "zh": "Hamamatsu · 官方新闻",
+    "en": "weekly-hamamatsu-news"
+   },
+   "url": "https://www.hamamatsu.com/jp/en/news.html"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-st-news",
+   "published_at": null,
+   "title": {
+    "zh": "STMicroelectronics · 新闻中心",
+    "en": "weekly-st-news"
+   },
+   "url": "https://newsroom.st.com/"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-ams-osram-news",
+   "published_at": null,
+   "title": {
+    "zh": "ams OSRAM · 新闻稿",
+    "en": "weekly-ams-osram-news"
+   },
+   "url": "https://ams-osram.com/news/press-releases"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-ti-news",
+   "published_at": null,
+   "title": {
+    "zh": "Texas Instruments · 新闻中心",
+    "en": "weekly-ti-news"
+   },
+   "url": "https://www.ti.com/about-ti/newsroom.html"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-analog-devices-news",
+   "published_at": null,
+   "title": {
+    "zh": "Analog Devices · Analog Dialogue",
+    "en": "weekly-analog-devices-news"
+   },
+   "url": "https://www.analog.com/en/resources/analog-dialogue.html"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-onsemi-news",
+   "published_at": null,
+   "title": {
+    "zh": "onsemi · 新闻与媒体",
+    "en": "weekly-onsemi-news"
+   },
+   "url": "https://www.onsemi.com/company/news-media"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-emberion-news",
+   "published_at": null,
+   "title": {
+    "zh": "Emberion · 官方新闻",
+    "en": "weekly-emberion-news"
+   },
+   "url": "https://www.emberion.com/news/feed/"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-attollo-news",
+   "published_at": null,
+   "title": {
+    "zh": "Attollo · 公司新闻",
+    "en": "weekly-attollo-news"
+   },
+   "url": "https://attolloengineering.com/category/company-news/feed/"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-research",
+   "published_at": null,
+   "title": {
+    "zh": "arXiv · 红外与读出电路相关研究",
+    "en": "weekly-research"
+   },
+   "url": "https://export.arxiv.org/api/query"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-github-fusion",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 图像融合项目",
+    "en": "weekly-github-fusion"
+   },
+   "url": "https://github.com/topics/image-fusion"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-github-superres",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 超分项目",
+    "en": "weekly-github-superres"
+   },
+   "url": "https://github.com/topics/super-resolution"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-github-infrared",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 红外与热成像项目",
+    "en": "weekly-github-infrared"
+   },
+   "url": "https://github.com/topics/infrared"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-github-thermal",
+   "published_at": null,
+   "title": {
+    "zh": "GitHub · 热成像项目",
+    "en": "weekly-github-thermal"
+   },
+   "url": "https://github.com/topics/thermal-imaging"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-flir-news",
+   "published_at": null,
+   "title": {
+    "zh": "Teledyne FLIR · 新闻中心",
+    "en": "weekly-flir-news"
+   },
+   "url": "https://www.flir.com/news-center/"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:23Z",
+   "id": "scan-weekly-bis-news",
+   "published_at": null,
+   "title": {
+    "zh": "美国 BIS · 出口管制公告",
+    "en": "weekly-bis-news"
+   },
+   "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau&conditions%5Bterm%5D=export+controls&conditions%5Btype%5D%5B%5D=RULE&order=newest"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-e2b409b777306f4a2a01520f",
+   "published_at": "2026-12-20T23:15:40.807462Z",
+   "title": {
+    "zh": "CAMPUS story : go behind the scenes of the project !",
+    "en": "CAMPUS story : go behind the scenes of the project !"
+   },
+   "url": "https://www.lynred.com/news/campus-story-go-behind-scenes-project"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-81bb7feffa272bbdef3b12f1",
+   "published_at": "2026-12-20T23:15:39.102974Z",
+   "title": {
+    "en": "LYNRED, a top-tier player in the European photonics industry",
+    "zh": "LYNRED, a top-tier player in the European photonics industry"
+   },
+   "url": "https://www.lynred.com/news/lynred-top-tier-player-european-photonics-industry"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-bf684251469f8c09d77cee13",
+   "published_at": "2026-12-19T23:15:38.499117Z",
+   "title": {
+    "en": "Upcoming Events - from January to November 2026",
+    "zh": "Upcoming Events - from January to November 2026"
+   },
+   "url": "https://www.lynred.com/news/upcoming-events-january-november-2026"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-f276cf181c8466bfec8184ae",
+   "published_at": "2026-12-19T23:15:22.171474Z",
+   "title": {
+    "zh": "Certifications & Qualified Sites",
+    "en": "Certifications & Qualified Sites"
+   },
+   "url": "https://www.onsemi.com/company/about-onsemi/quality-and-reliability/certifications-qualified-sites"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-fcdbf8c3c3153248d570f4ca",
+   "published_at": "2026-12-19T14:04:59Z",
+   "title": {
+    "zh": "shengmaoque-commits/fusion-metric-audit",
+    "en": "shengmaoque-commits/fusion-metric-audit"
+   },
+   "url": "https://github.com/shengmaoque-commits/fusion-metric-audit"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-90343cee5ddf69c0c02a6cad",
+   "published_at": "2026-12-18T23:15:42.801546Z",
+   "title": {
+    "en": "Stanislas Clicquot joins LYNRED as Chief Commercial & Business Development Officer",
+    "zh": "Stanislas Clicquot joins LYNRED as Chief Commercial & Business Development Officer"
+   },
+   "url": "https://www.lynred.com/news/stanislas-clicquot-joins-lynred-chief-commercial-business-development-officer"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-2253a86e9b8a699a9d2edfeb",
+   "published_at": "2026-12-18T23:15:41.060650Z",
+   "title": {
+    "en": "LYNRED is writing a new chapter in its history",
+    "zh": "LYNRED is writing a new chapter in its history"
+   },
+   "url": "https://www.lynred.com/news/lynred-writing-new-chapter-its-history"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-fdc29e44da61a8716b0d9dd8",
+   "published_at": "2026-12-18T23:15:39.423438Z",
+   "title": {
+    "en": "Eurosatory 2026 Highlights",
+    "zh": "Eurosatory 2026 Highlights"
+   },
+   "url": "https://www.lynred.com/news/eurosatory-2026-highlights"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-2d8bc174e1d27e5b95a2e374",
+   "published_at": "2026-12-16T17:55:16Z",
+   "title": {
+    "en": "garylawwd/bose-solo-5-esphome",
+    "zh": "garylawwd/bose-solo-5-esphome"
+   },
+   "url": "https://github.com/garylawwd/bose-solo-5-esphome"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-807fec390b280ca7915262bf",
+   "published_at": "2026-12-16T13:05:34Z",
+   "title": {
+    "zh": "Chandukalava3/live-thermal-detection",
+    "en": "Chandukalava3/live-thermal-detection"
+   },
+   "url": "https://github.com/Chandukalava3/live-thermal-detection"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-dedcec7c7ced6bf2aa3f5636",
+   "published_at": "2026-12-16T06:15:48Z",
+   "title": {
+    "zh": "STMicroelectronics further expands strategic engagement with Amazon Web Services to supply lasers at scale for cloud optical interconnect deployment in AI data centers",
+    "en": "STMicroelectronics further expands strategic engagement with Amazon Web Services to supply lasers at scale for cloud optical interconnect deployment in AI data centers"
+   },
+   "url": "https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-further-expands-strategic-engagement-with-amazon-web-services-to-supply-lasers-at-scale-for-cloud-optical-interconnect-deployment-in-ai-data-centers-2026-c3431.html"
+  },
+  {
+   "checked_at": "2026-12-21T03:19:25Z",
+   "id": "news-5a63da04faba2d0b5747ab2c",
+   "published_at": "2026-12-16T06:00:47Z",
+   "title": {
+    "zh": "STMicroelectronics acquires laser capabilities from Almae and unveils ST Lumiere, the industry’s most comprehensive semiconductor technology platform, to tackle the AI infrastructure connectivity bottleneck",
+    "en": "STMicroelectronics acquires laser capabilities from Almae and unveils ST Lumiere, the industry’s most comprehensive semiconductor technology platform, to tackle the AI infrastructure connectivity bottleneck"
+   },
+   "url": "https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-acquires-laser-capabilities-from-almae-and-unveils-st-lumiere-2026-c3430.html"
+  }
+ ],
+ "section_notes": {
+  "devices": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This section lists only the corroborated items above."
+  },
+  "analog": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This section lists only the corroborated items above."
+  },
+  "digital": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This section lists only the corroborated items above."
+  },
+  "algorithms": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This section lists only the corroborated items above."
+  },
+  "software": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This section lists only the corroborated items above."
+  },
+  "companies": {
+   "zh": "本周该栏目只收录上列已核实要闻。",
+   "en": "This section lists only the corroborated items above."
+  },
+  "policy": {
+   "zh": "本周该栏目未产生达到发布标准的更新。",
+   "en": "No publishable update in this section this week."
+  }
+ }
+}
